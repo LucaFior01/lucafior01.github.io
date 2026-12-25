@@ -1,0 +1,19 @@
+/* What this map adds to the shared look. */
+.straits > * + * { margin-top: 12px; }
+.straits .straits-world { font-size: 13.5px; color: var(--ink); }
+.straits-link { padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.straits-rows { margin-top: 10px; }
+.straits-list { display: grid; gap: 2px; margin: 0 -8px; padding: 0; list-style: none; font-size: 12.5px; }
+.straits-list button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 4px 8px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; }
+.straits-list button:hover, .straits-list [aria-pressed="true"] { background: var(--line); }
+.straits-list span { display: inline-flex; align-items: center; gap: 8px; }
+.straits-list span:last-child { font-weight: 550; white-space: nowrap; }
+.straits-key { display: flex; gap: 16px; margin: 8px 0 0; font-size: 11.5px; color: var(--muted); }
+.straits-key span { display: inline-flex; align-items: center; gap: 6px; }
+.straits-key span::before { content: ""; width: 20px; border-top: 3px solid var(--line); }
+.straits-key .usual::before { border-top-style: dotted; }
+
+@media (max-width: 900px) {
+  .straits-list button { padding: 10px 8px; }
+  .straits-link { padding: 8px 0; }
+}
