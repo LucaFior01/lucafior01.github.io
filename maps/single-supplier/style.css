@@ -1,0 +1,30 @@
+/* Only what this map adds to the shared look. */
+.controls .supplier-summary { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.controls .supplier-story { margin-top: 10px; font-size: 13px; color: var(--ink); }
+.controls .chips .chip { white-space: normal; text-align: left; }
+.supplier-from { font-size: 14px; font-weight: 550; letter-spacing: 0; line-height: 1.25; }
+.legend > * + .legend-title { margin-top: 14px; }
+.legend-title:empty { display: none; }
+.legend .legend-words:not(:has(:not(:empty))) { display: none; }
+.legend-ticks + .legend-words + .legend-title + .legend-key { margin-top: 10px; }
+.supplier-nodata { margin: 5px 0 0; font-size: 12.5px; gap: 8px; }
+.supplier-nodata::before { flex: none; width: 14px; height: 14px; border-radius: 4px; }
+
+.supplier-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.supplier-table th { padding: 2px 0; font-weight: 400; text-align: left; }
+.supplier-table td { padding: 2px 0 2px 8px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.supplier-off { border: 1px solid var(--line); border-radius: 999px; background: none; padding: 2px 8px; font-size: 11px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+.supplier-off:hover { color: var(--ink); background: var(--line); }
+.supplier-off[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.trend { display: block; width: 100%; height: auto; overflow: visible; }
+.trend text { display: none; font-size: 11px; font-weight: 600; fill: var(--ink); }
+.trend .trend-year { font-weight: 400; fill: var(--muted); }
+.trend .labelled text, .trend-point:hover text { display: block; }
+/* The point under the pointer speaks alone. */
+.trend:has(.trend-point:hover) .trend-point:not(:hover) text { display: none; }
+.trend-base { stroke: var(--line); }
+
+@media (max-width: 900px) {
+  .supplier-off { padding: 7px 12px; }
+}
