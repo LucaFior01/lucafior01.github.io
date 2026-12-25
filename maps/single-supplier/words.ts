@@ -132,6 +132,10 @@ export const UI = {
     en: "It sells more of this product than it buys. It may still depend on others for some kinds.",
     it: "Vende più di quanto compra di questo prodotto. Può comunque dipendere da altri per alcuni tipi.",
   },
+  note_silent: {
+    en: "It seems not to have reported its trade in {year}. These figures come from its partners, so what it bought from other countries that didn't report is missing.",
+    it: "Sembra che non abbia comunicato il suo commercio nel {year}. Le cifre vengono dai suoi partner, quindi manca ciò che ha comprato da altri paesi che non lo comunicano.",
+  },
   note_taiwan: {
     en: "* UN trade data doesn't name Taiwan. This is its category \"Other Asia\", which is almost all Taiwan.",
     it: "* I dati ONU sul commercio non nominano Taiwan. Questa è la loro voce \"Altra Asia\", che è quasi tutta Taiwan.",

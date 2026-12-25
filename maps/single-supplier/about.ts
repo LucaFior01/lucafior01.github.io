@@ -21,6 +21,7 @@ export const about = (lang: Language): string =>
     <li>Chi estrae o raffina. Si vede solo chi spedisce, e a volte è un paese che rivende.</li>
     <li>La produzione interna, e ciò che arriva dentro altri prodotti, come i chip nei telefoni.</li>
     <li>Gallio e germanio. I codici doganali li uniscono al niobio e ad altri metalli, quindi il risultato sarebbe falso.</li>
+    <li>Il commercio tra due paesi che non lo comunicano. Dal 2022 vale per la Russia, e nel 2023 per circa 30 paesi. Li riconosciamo dagli zeri tra loro, non da un elenco ufficiale, e la scheda del paese lo segnala.</li>
     <li>Il 2024, perché mancano ancora i dati di alcuni paesi.</li>
   </ul>
   <p>*I dati ONU non nominano Taiwan. Usiamo la voce "Altra Asia, non specificata altrove", che secondo il CEPII è quasi tutta Taiwan.</p>
@@ -45,6 +46,7 @@ export const about = (lang: Language): string =>
     <li>Who mines or refines. It shows who ships, and that is sometimes a country that resells.</li>
     <li>Production at home, and what arrives inside other products, such as chips in phones.</li>
     <li>Gallium and germanium. Customs codes mix them with niobium and other metals, so the result would be false.</li>
+    <li>Trade between two countries that both don't report it. That includes Russia since 2022, and about 30 countries in 2023. We recognise them by the zeros between them, not from an official list, and the country's card says so.</li>
     <li>2024, because some countries' figures are still missing.</li>
   </ul>
   <p>*UN data doesn't name Taiwan. We use its category "Other Asia, not elsewhere specified", which CEPII says is almost all Taiwan.</p>

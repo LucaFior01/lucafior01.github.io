@@ -5,6 +5,8 @@ export interface Data {
   source: string;
   years: number[];
   countries: string[];
+  /** For each year, the countries that seem not to have reported their trade. */
+  silent: Record<string, string[]>;
   /** For each product: [buyer, seller, one value per year], countries by position, thousands of dollars. */
   flows: Record<string, number[][]>;
 }

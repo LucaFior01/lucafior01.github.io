@@ -13,6 +13,7 @@ const SMALL: Data = {
   source: "invented",
   years: [2022, 2023],
   countries: ["CHL", "CHN", "FRA", "ITA"],
+  silent: { "2022": [], "2023": [] },
   flows: { salt: [[3, 2, 0, 5000], [3, 1, 0, 3000], [2, 1, 0, 9000], [2, 0, 0, 3000], [1, 3, 0, 500]] },
 };
 

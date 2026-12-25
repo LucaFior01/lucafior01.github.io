@@ -209,6 +209,7 @@ start(async () => {
     const lines: string[] = [];
     if (!now.judged(code)) return [`${heading}<p class="card-hint">${say(lang, "too_little", { year })}</p>`, []];
     if (now.netSeller(code)) lines.push(say(lang, "note_net_seller"));
+    if (data.silent[year]?.includes(code)) lines.push(say(lang, "note_silent", { year }));
 
     const seller = off ?? first.seller;
     const share = off === null ? first.share : now.lost(code, off);

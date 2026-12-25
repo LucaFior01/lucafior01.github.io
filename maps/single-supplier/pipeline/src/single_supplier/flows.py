@@ -7,12 +7,19 @@ import zipfile
 from collections.abc import Mapping
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 
-from single_supplier.places import shape_of
+from single_supplier.places import ELSEWHERE, shape_of
 from single_supplier.products import PRODUCTS
+from single_supplier.silent import silent
 
 VERSION = "202601"
+# The 2012 edition of the customs codes, although a 2017 one exists. Countries move to a new
+# edition years apart, and the file of an edition leaves out reports made in older ones: for 2017,
+# the 2017 file has 17% fewer pairs of trading countries than the 2012 one. The codes of the nine
+# products are the same in both.
+EDITION = "HS12"
 # 2024 is in the download but incomplete: 7% fewer pairs of countries than 2023.
 YEARS = tuple(range(2017, 2024))
 
@@ -32,12 +39,26 @@ def read_places(archive: zipfile.ZipFile, shapes: frozenset[str]) -> dict[int, s
 
 
 def read_year(archive: zipfile.ZipFile, year: int) -> pl.DataFrame:
-    """The rows of the nine products, as they are in the file."""
-    wanted = [code for codes in PRODUCTS.values() for code in codes]
-    raw = archive.read(f"BACI_HS17_Y{year}_V{VERSION}.csv")
+    """One year of the file: seller i, buyer j, code k, value v."""
+    raw = archive.read(f"BACI_{EDITION}_Y{year}_V{VERSION}.csv")
     columns = {"i": pl.Int64, "j": pl.Int64, "k": pl.String, "v": pl.Float64}
     table = pl.read_csv(raw, columns=list(columns), schema_overrides=columns)
-    return table.filter(pl.col("k").is_in(wanted)).with_columns(t=pl.lit(year))
+    return table.with_columns(t=pl.lit(year))
+
+
+def only_products(table: pl.DataFrame) -> pl.DataFrame:
+    return table.filter(pl.col("k").is_in([code for codes in PRODUCTS.values() for code in codes]))
+
+
+def silent_places(table: pl.DataFrame, places: Mapping[int, str]) -> list[str]:
+    """The shapes of the countries that seem not to have reported any trade that year."""
+    pairs = table.group_by("i", "j").agg(pl.col("v").sum())
+    numbers = sorted(set(pairs["i"]) | set(pairs["j"]))
+    position = {number: index for index, number in enumerate(numbers)}
+    trade = np.zeros((len(numbers), len(numbers)))
+    for seller, buyer, value in pairs.iter_rows():
+        trade[position[seller], position[buyer]] = value
+    return sorted({places[numbers[index]] for index in silent(trade)} - {ELSEWHERE})
 
 
 def combine(rows: pl.DataFrame, places: Mapping[int, str]) -> pl.DataFrame:
@@ -58,7 +79,7 @@ def combine(rows: pl.DataFrame, places: Mapping[int, str]) -> pl.DataFrame:
     )
 
 
-def pack(table: pl.DataFrame) -> Data:
+def pack(table: pl.DataFrame, unreported: Mapping[int, list[str]]) -> Data:
     """What the page loads. A flow is [buyer, seller, one value per year], countries by position."""
     countries = sorted(set(table["buyer"]) | set(table["seller"]))
     position = {code: index for index, code in enumerate(countries)}
@@ -70,6 +91,7 @@ def pack(table: pl.DataFrame) -> Data:
         "source": f"CEPII, BACI, version {VERSION}",
         "years": list(YEARS),
         "countries": countries,
+        "silent": {str(year): codes for year, codes in unreported.items()},
         "flows": {
             product: [
                 [position[buyer], position[seller], *line]
@@ -84,5 +106,10 @@ def pack(table: pl.DataFrame) -> Data:
 def build(download: Path, boundaries: Path) -> Data:
     with zipfile.ZipFile(download) as archive:
         places = read_places(archive, read_shapes(boundaries))
-        rows = pl.concat(read_year(archive, year) for year in YEARS)
-    return pack(combine(rows, places))
+        rows: list[pl.DataFrame] = []
+        unreported: dict[int, list[str]] = {}
+        for year in YEARS:
+            table = read_year(archive, year)
+            unreported[year] = silent_places(table, places)
+            rows.append(only_products(table))
+    return pack(combine(pl.concat(rows), places), unreported)

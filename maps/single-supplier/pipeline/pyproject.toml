@@ -3,7 +3,10 @@ name = "single-supplier"
 version = "0.1.0"
 description = "Turns CEPII's BACI trade data into the flows behind the map."
 requires-python = ">=3.12"
-dependencies = ["polars>=1.20"]
+dependencies = [
+    "numpy>=2.5.5",
+    "polars>=1.20",
+]
 
 [project.scripts]
 single-supplier = "single_supplier.cli:main"
