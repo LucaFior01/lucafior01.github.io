@@ -7,14 +7,24 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "pictures": "node scripts/pictures.mjs",
+    "build:example": "vite build --mode example --outDir dist-example"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.2",
-    "@fontsource-variable/inter": "^5.3.2"
+    "@fontsource-variable/inter": "^5.3.2",
+    "d3-geo": "^3.1.2",
+    "d3-interpolate": "^3.0.2",
+    "topojson-client": "^3.1.0"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-interpolate": "^3.0.4",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.12",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
