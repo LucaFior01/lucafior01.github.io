@@ -1,0 +1,29 @@
+/* Only what this map adds to the shared look. */
+.controls .chips .chip { white-space: normal; text-align: left; }
+.controls .detour-summary { font-size: 13px; color: var(--ink); }
+.controls .detour-story { margin-top: 10px; font-size: 13px; color: var(--ink); }
+.detour-story a { color: var(--accent); }
+.legend-title:empty { display: none; }
+.detour-unseen { margin: 5px 0 0; font-size: 12.5px; gap: 8px; }
+.detour-unseen::before { flex: none; width: 14px; height: 14px; border-radius: 4px; }
+.detour-signal { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font-size: 12.5px; line-height: 1.35; }
+.card-value:has(.detour-unit) { flex-wrap: wrap; gap: 0 10px; }
+.card-swatch.hatched { background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--map-border) 3px 5px); }
+.card-value .detour-unit { font-size: 13px; font-weight: 550; letter-spacing: 0; line-height: 1.25; }
+.card .detour-text { margin: 6px 0 0; font-size: 12px; line-height: 1.45; }
+
+.detour-chart { display: block; width: 100%; height: auto; }
+.detour-chart text { font-size: 10.5px; fill: var(--muted); }
+.detour-chart path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.detour-chart .possible, .detour-key .dashed { stroke-dasharray: 4 4; }
+.detour-chart .axis { stroke: var(--line); }
+.detour-chart .now { stroke: var(--faint); stroke-dasharray: 1 3; }
+.detour-key { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+.detour-key span { display: inline-flex; align-items: center; gap: 5px; }
+.detour-key svg { width: 20px; height: 4px; }
+
+.detour-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.detour-table th { padding: 2px 0; font-weight: 400; text-align: left; }
+.detour-table thead th { font-size: 10.5px; color: var(--muted); vertical-align: bottom; }
+.detour-table thead th + th { padding-left: 8px; text-align: right; }
+.detour-table td { padding: 2px 0 2px 8px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }

@@ -1,0 +1,29 @@
+[project]
+name = "sanctions-detour"
+version = "0.1.0"
+description = "Turns trade data into the flows behind the map of the detour around sanctions."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "polars>=1.20",
+]
+
+[project.scripts]
+sanctions-detour = "sanctions_detour.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sanctions_detour"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
