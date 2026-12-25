@@ -293,3 +293,22 @@ export function boxesOverlap(shape: Box, visible: Box, margin = 0): boolean {
   // Try the shape where it is and one turn either way round the globe.
   return [-360, 0, 360].some((shift) => w + shift <= ve + margin && east + shift >= vw - margin);
 }
+
+/** Width and height of a box in radians, as they look on the ground. */
+function extent([[west, south], [east, north]]: Box): [number, number] {
+  const radians = Math.PI / 180;
+  const across = east < west ? east + 360 - west : east - west;
+  return [across * radians * Math.cos(((south + north) / 2) * radians), (north - south) * radians];
+}
+
+/** The side, in radians, of a square as large as the middle one of these boxes. */
+export function typicalSize(boxes: readonly Box[]): number {
+  const sides = boxes.map((box) => Math.sqrt(extent(box).reduce((a, b) => a * b))).sort((a, b) => a - b);
+  return sides[Math.floor(sides.length / 2)] ?? 0;
+}
+
+/** Height over width of a box, for giving a map a frame that suits its place. */
+export function tallness(box: Box): number {
+  const [width, height] = extent(box);
+  return height / width;
+}
