@@ -1,0 +1,79 @@
+/* The front page, in the colours and typefaces of the maps. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+
+:root {
+  --bg: #f4f0e8;
+  --ink: #1b1c1f;
+  --muted: #67655f;
+  --caption: rgb(255 254 251 / 0.9);
+  --focus: #2f6fdf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1015;
+    --ink: #ebeae5;
+    --muted: #a3a29c;
+    --caption: rgb(30 35 44 / 0.9);
+    --focus: #7fb0ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-bottom: clamp(0px, 4vw, 48px);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+header { padding: clamp(28px, 6vw, 64px) 16px clamp(24px, 4vw, 44px); text-align: center; }
+
+h1 {
+  margin: 0 0 8px;
+  font: 600 clamp(28px, 5vw, 46px) / 1.1 "Fraunces Variable", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+header a { color: var(--muted); font-size: 15px; }
+header a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Three squares in a row at every width, a hairline apart. */
+ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; }
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+
+li span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: clamp(5px, 1.1vw, 12px) clamp(6px, 1.3vw, 14px);
+  background: var(--caption);
+  font-size: clamp(10.5px, 1.6vw, 16px);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+@media (hover: hover) {
+  li a:hover img { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img { transition: none; }
+}
