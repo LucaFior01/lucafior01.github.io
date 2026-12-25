@@ -1,0 +1,36 @@
+[project]
+name = "straits"
+version = "0.1.0"
+description = "Prepares the data for the map of strait closures"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.2",
+    "openpyxl>=3.1.5",
+    "polars>=1.30",
+    "searoute==1.7.1",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15",
+    "pytest>=8.3",
+    "ruff>=0.11",
+    "types-openpyxl>=3.1.5.20261223",
+]
+
+[tool.ruff]
+line-length = 125
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["searoute.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

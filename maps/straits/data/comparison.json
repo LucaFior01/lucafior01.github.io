@@ -1,0 +1,74 @@
+{
+ "suez": {
+  "map": 0.188,
+  "study": 0.164,
+  "correlation": 0.67,
+  "weighted": 0.83
+ },
+ "bab-el-mandeb": {
+  "map": 0.188,
+  "study": 0.165,
+  "correlation": 0.69,
+  "weighted": 0.82
+ },
+ "hormuz": {
+  "map": 0.071,
+  "study": 0.079,
+  "correlation": 0.76,
+  "weighted": 0.94
+ },
+ "malacca": {
+  "map": 0.202,
+  "study": 0.216,
+  "correlation": 0.78,
+  "weighted": 0.87
+ },
+ "sunda": {
+  "map": 0.042,
+  "study": 0.035,
+  "correlation": 0.75,
+  "weighted": 0.88
+ },
+ "lombok": {
+  "map": 0.014,
+  "study": 0.013,
+  "correlation": 0.73,
+  "weighted": 0.98
+ },
+ "panama": {
+  "map": 0.106,
+  "study": 0.067,
+  "correlation": 0.93,
+  "weighted": 0.93
+ },
+ "gibraltar": {
+  "map": 0.212,
+  "study": 0.181,
+  "correlation": 0.62,
+  "weighted": 0.83
+ },
+ "turkish": {
+  "map": 0.03,
+  "study": 0.049,
+  "correlation": 0.79,
+  "weighted": 0.86
+ },
+ "danish": {
+  "map": 0.042,
+  "study": 0.034,
+  "correlation": 0.89,
+  "weighted": 0.79
+ },
+ "taiwan": {
+  "map": 0.245,
+  "study": 0.212,
+  "correlation": 0.76,
+  "weighted": 0.9
+ },
+ "dover": {
+  "map": 0.147,
+  "study": 0.163,
+  "correlation": 0.78,
+  "weighted": 0.81
+ }
+}
