@@ -18,6 +18,7 @@ class Town:
     istat: str
     name: str
     province: str
+    taxpayers: int
     income: float
     price: float
     cheapest: float
@@ -80,6 +81,7 @@ def match(zones: Iterable[Zone], incomes: Iterable[Income], rule: Rule = no_rura
                 istat=income.istat,
                 name=income.name,
                 province=income.province,
+                taxpayers=income.taxpayers,
                 income=income.average,
                 price=mean(z.price for z in used),
                 cheapest=min(z.price for z in used),

@@ -23,4 +23,4 @@ line-length = 100
 
 [tool.mypy]
 strict = true
-files = ["src"]
+

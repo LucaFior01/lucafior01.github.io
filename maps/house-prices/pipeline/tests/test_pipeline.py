@@ -9,7 +9,7 @@ from house_prices.cli import to_json
 from house_prices.mef import Income, incomes
 from house_prices.omi import NET_TO_GROSS, Zone, read_rows, zones
 from house_prices.robustness import compare
-from house_prices.towns import centre_only, every_zone, match, no_rural
+from house_prices.towns import Rule, centre_only, every_zone, match, no_rural
 
 CAPTION = "Quotazioni Immobiliari : Valori di Mercato - Semestre 2024/2\n"
 COLUMNS = (
@@ -74,15 +74,15 @@ def test_refuses_the_wrong_file_and_net_prices() -> None:
 
 
 def test_income_is_total_over_taxpayers_and_na_is_naples() -> None:
-    head = "Codice catastale;Codice Istat Comune;Denominazione Comune;Sigla Provincia;Numero contribuenti;"
+    head = "Anno di imposta;Codice catastale;Codice Istat Comune;Denominazione Comune;Sigla Provincia;Numero contribuenti;"
     total = "Reddito complessivo - Ammontare in euro\n"
-    (town,) = incomes([head + total, "F839;63049;NAPOLI;NA;4;100000\n", "0;0;0;0;9;5\n"])
+    (town,) = incomes([head + total, "2024;F839;63049;NAPOLI;NA;4;100000\n", "2024;0;0;0;0;9;5\n"])
     assert (town.average, town.istat, town.province) == (25000, "063049", "NA")
     split = (
         "Reddito complessivo da 0 a 10 euro - Ammontare in euro;"
         "Reddito complessivo oltre 10 euro - Ammontare in euro \n"
     )
-    (old,) = incomes([head + split, "F839;063049;NAPOLI;NA;4;40000;60000\n"])
+    (old,) = incomes([head + split, "2024;F839;063049;NAPOLI;NA;4;40000;60000\n"])
     assert old == town
 
 
@@ -93,7 +93,7 @@ def test_doubling_prices_doubles_years() -> None:
 
 
 @pytest.mark.parametrize("rule", [no_rural, every_zone, centre_only])
-def test_price_lies_between_cheapest_and_dearest(rule) -> None:  # type: ignore[no-untyped-def]
+def test_price_lies_between_cheapest_and_dearest(rule: Rule) -> None:
     towns = match(ZONES, INCOMES, rule).towns
     assert len(towns) == 3
     assert all(t.cheapest <= t.price <= t.dearest for t in towns)
@@ -113,7 +113,7 @@ def test_rural_zones_count_only_where_there_is_nothing_else() -> None:
 
 
 def test_output_and_order_of_input() -> None:
-    data = json.loads(to_json(match(ZONES, INCOMES)))
+    data = json.loads(to_json(match(ZONES, INCOMES), "2024/2", 2024))
     assert all(len(row) == len(data["columns"]) for row in data["rows"])
-    assert to_json(match(ZONES[::-1], INCOMES[::-1])) == to_json(match(ZONES, INCOMES))
+    assert match(ZONES[::-1], INCOMES[::-1]) == match(ZONES, INCOMES)
     assert compare(ZONES, INCOMES)["no rural zones"] == pytest.approx(1)

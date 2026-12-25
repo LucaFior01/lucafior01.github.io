@@ -18,6 +18,7 @@ class Income:
     province: str
     taxpayers: int
     average: float  # euros a year, per taxpayer
+    year: int = 0  # tax year
 
 
 def _total(row: dict[str, str]) -> float:
@@ -45,6 +46,7 @@ def incomes(lines: Iterable[str]) -> list[Income]:
                 province=row["Sigla Provincia"].strip(),
                 taxpayers=taxpayers,
                 average=_total(row) / taxpayers,
+                year=int(row["Anno di imposta"]),
             )
         )
     return found

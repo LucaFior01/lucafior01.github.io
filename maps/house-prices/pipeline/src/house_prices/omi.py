@@ -5,6 +5,7 @@ zone of a town and each type of building, a lowest and a highest price per squar
 """
 
 import csv
+import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
@@ -36,12 +37,18 @@ def number(text: str) -> float:
     return float(text.strip().replace(",", ".") or 0)
 
 
+def half_year(caption: str) -> str:
+    """The half-year the prices are for, as OMI writes it: "2024/2"."""
+    found = re.search(r"Valori di Mercato - Semestre (\d{4}/[12])", caption)
+    if found is None:
+        raise ValueError(f"Not an OMI price file. It starts with: {caption[:80]!r}")
+    return found[1]
+
+
 def read_rows(lines: Iterable[str]) -> Iterator[dict[str, str]]:
     """Read the VALORI file, whose first line is a caption and not the column names."""
     rest = iter(lines)
-    caption = next(rest, "")
-    if "Valori di Mercato" not in caption:
-        raise ValueError(f"Not an OMI price file. It starts with: {caption[:80]!r}")
+    half_year(next(rest, ""))
     yield from csv.DictReader(rest, delimiter=";")
 
 
