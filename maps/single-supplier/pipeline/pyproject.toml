@@ -1,0 +1,29 @@
+[project]
+name = "single-supplier"
+version = "0.1.0"
+description = "Turns CEPII's BACI trade data into the flows behind the map."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "polars>=1.20",
+]
+
+[project.scripts]
+single-supplier = "single_supplier.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/single_supplier"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
