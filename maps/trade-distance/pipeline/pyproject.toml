@@ -1,0 +1,44 @@
+[project]
+name = "tradedistance"
+version = "0.1.0"
+description = "Actual trade between countries next to what size and distance predict"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=1.1",
+    "httpx>=0.28",
+    "numpy>=2.1",
+]
+
+[project.scripts]
+tradedistance = "tradedistance.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "statsmodels>=0.14",
+]
+
+[build-system]
+requires = ["uv_build>=0.8"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: errors, I: import order, UP: modern syntax, B: likely bugs, ANN: type hints everywhere.
+select = ["E", "F", "I", "UP", "B", "ANN"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = "statsmodels.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
