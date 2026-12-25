@@ -15,6 +15,7 @@ import {
   type GeoView,
   type Point,
 } from "./projection";
+import { tallness, typicalSize } from "./projection";
 
 const FRAME: Frame = { width: 1440, height: 900 };
 const distance = (a: Point | null, b: Point | null): number =>
@@ -143,5 +144,18 @@ describe("what the frame shows", () => {
     expect(boxesOverlap([[-179, -18], [-178, -15]], view)).toBe(true); // Fiji's east, past 180
     expect(boxesOverlap([[178, -20], [-178, -10]], view)).toBe(true); // a box crossing the line
     expect(boxesOverlap([[10, 40], [20, 50]], view)).toBe(false);
+  });
+});
+
+describe("the size of a box", () => {
+  it("counts degrees of longitude as shorter away from the equator", () => {
+    expect(tallness([[0, -5], [10, 5]])).toBeCloseTo(1);
+    expect(tallness([[0, 55], [10, 65]])).toBeCloseTo(2);
+  });
+
+  it("is the middle one's, and works across the date line", () => {
+    const degree = Math.PI / 180;
+    expect(typicalSize([[[0, -1], [2, 1]], [[179, -2], [-177, 2]], [[0, -40], [80, 40]]])).toBeCloseTo(4 * degree);
+    expect(typicalSize([])).toBe(0);
   });
 });
