@@ -1,0 +1,6 @@
+/* Only what this map adds to the shared look. */
+.commuters-lines { margin-top: 5px; }
+.commuters-lines:empty { display: none; }
+.commuters-lines i { height: 2px; border-radius: 1px; }
+.commuters-summary { margin-top: 10px; }
+.commuters-swatch { display: inline-block; margin-right: 6px; vertical-align: -2px; }
