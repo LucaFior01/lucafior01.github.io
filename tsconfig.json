@@ -16,5 +16,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["home", "vite.config.ts"]
+  "include": ["home", "shared", "maps", "example", "vite.config.ts"]
 }
