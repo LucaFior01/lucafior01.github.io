@@ -6,7 +6,6 @@
   --bg: #f4f0e8;
   --ink: #1b1c1f;
   --muted: #67655f;
-  --caption: rgb(255 254 251 / 0.9);
   --focus: #2f6fdf;
 }
 
@@ -15,7 +14,6 @@
     --bg: #0d1015;
     --ink: #ebeae5;
     --muted: #a3a29c;
-    --caption: rgb(30 35 44 / 0.9);
     --focus: #7fb0ff;
   }
 }
@@ -60,14 +58,15 @@ li a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; }
 
 img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
 
+/* The title sits on the picture, over a soft fade that keeps it readable on any map. */
 li span {
   position: absolute;
   inset: auto 0 0;
-  padding: clamp(5px, 1.1vw, 12px) clamp(6px, 1.3vw, 14px);
-  background: var(--caption);
-  font-size: clamp(10.5px, 1.6vw, 16px);
-  font-weight: 550;
-  line-height: 1.25;
+  padding: clamp(22px, 5vw, 64px) clamp(6px, 1.3vw, 16px) clamp(6px, 1.2vw, 14px);
+  background: linear-gradient(to top, var(--bg) 8%, color-mix(in srgb, var(--bg) 75%, transparent) 45%, transparent);
+  font-size: clamp(10.5px, 1.7vw, 18px);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 @media (hover: hover) {
