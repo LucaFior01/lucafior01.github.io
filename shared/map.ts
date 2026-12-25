@@ -6,17 +6,19 @@ import { geoBounds, geoGraticule10, geoPath, type GeoPermissibleObjects, type Ge
 import { interpolateRgb, interpolateZoom } from "d3-interpolate";
 import {
   adaptiveProjection,
+  type Box,
   boxesOverlap,
   fitBox,
+  type Frame,
+  type GeoView,
   panBy,
+  pixelsPerRadian,
   placeAt,
+  type Point,
+  typicalSize,
   visibleBox,
   worldScale,
   zoomAround,
-  type Box,
-  type Frame,
-  type GeoView,
-  type Point,
 } from "./projection";
 import type { Shape } from "./shapes";
 
@@ -79,6 +81,8 @@ const MARKER_RADIUS = 7;
 /** A drawing slower than this (ms) is not repeated while the map moves: its picture is moved instead. */
 const SLOW = 24;
 const SETTLE = 140;
+/** Shapes typically smaller than this (pixels) are drawn without borders. */
+const NO_BORDERS = 3;
 
 const reducedMotion = (): boolean => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const easeInOut = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -96,6 +100,7 @@ export class MapCanvas {
   private markers: readonly Marker[] = [];
   private under: ((context: CanvasRenderingContext2D, projection: GeoProjection, frame: Frame) => void) | null = null;
   private readonly boxes = new WeakMap<Shape, Box>();
+  private size: number | null = null; // of a typical shape, in radians
   private lineOutlines: Path2D[] | null = null;
   // While a slow map moves, its last picture is moved in its place.
   private readonly picture = document.createElement("canvas");
@@ -168,6 +173,7 @@ export class MapCanvas {
 
   setShapes(shapes: readonly Shape[]): void {
     this.shapes = shapes;
+    this.size = null;
     this.hovered = null;
     this.outlines = null;
     this.redraw();
@@ -558,10 +564,16 @@ export class MapCanvas {
     const outlines = this.currentOutlines();
     context.lineJoin = "round";
     context.strokeStyle = palette.border;
-    // Many small shapes get finer borders, or the borders would hide them.
-    context.lineWidth = Math.min(1.6, 0.5 + this.view.zoom / 6) * (outlines.size > 1500 ? 0.35 : 1);
+    // Small shapes get finer borders, or the borders would hide them. The
+    // smallest are edged in their own colour, which closes the gaps between them.
+    this.size ??= typicalSize(this.shapes.map((shape) => this.boxOf(shape)));
+    const size = this.size * pixelsPerRadian(this.view, frame);
+    const borders = size >= NO_BORDERS;
+    context.lineWidth = borders ? Math.min(1.6, 0.5 + this.view.zoom / 6, size * 0.12) : 0.6;
     for (const [id, outline] of outlines) {
-      context.fillStyle = this.colourAt(id, now) ?? this.hatch ?? palette.noData;
+      const fill = this.colourAt(id, now) ?? this.hatch ?? palette.noData;
+      if (!borders) context.strokeStyle = fill;
+      context.fillStyle = fill;
       context.fill(outline);
       if (this.fills.get(id)?.hatched === true && this.overHatch !== null) {
         context.fillStyle = this.overHatch;
