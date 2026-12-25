@@ -8,7 +8,7 @@ import type { Theme } from "./colour";
 import { readLink, writeLink, type Link } from "./link";
 import { MapCanvas, type Palette } from "./map";
 import { notesHtml, storeHidden, storedHidden } from "./notes";
-import type { Box, GeoView } from "./projection";
+import { tallness, type Box, type GeoView } from "./projection";
 import type { Shape } from "./shapes";
 import { THEME_CHOICES, resolveTheme, storeChoice, storedChoice, watchSystemTheme, type ThemeChoice } from "./theme";
 import { COMMON, common, escapeHtml, type Language, type Words } from "./words";
@@ -119,6 +119,10 @@ export class Page {
     this.theme = picture ? (this.systemDark ? "dark" : "light") : resolveTheme(this.themeChoice, this.systemDark);
     app.dataset["theme"] = this.theme;
 
+    // On a phone the map is as tall as its place needs, from the world's shape to a little over a square.
+    if (Array.isArray(options.home)) {
+      app.style.setProperty("--map-shape", String(Math.min(1.2, Math.max(0.58, tallness(options.home)))));
+    }
     const edge = (selector: string, side: "left" | "right"): number => this.find(selector).getBoundingClientRect()[side];
     this.map = new MapCanvas(
       this.find(".map"),
