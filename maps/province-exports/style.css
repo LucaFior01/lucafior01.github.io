@@ -1,0 +1,20 @@
+/* Only what this map adds to the shared look. */
+.trend { display: block; width: 100%; height: auto; margin-top: 4px; overflow: visible; }
+.trend text { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.trend .trend-year { font-weight: 400; fill: var(--muted); }
+.trend-base { stroke: var(--line); }
+.exports-lines { margin-top: 5px; }
+.exports-lines i { height: 0; border-top: 2px solid; border-radius: 0; }
+.exports-foot { margin: 8px 0 0; font-size: 11px; line-height: 1.4; color: var(--muted); }
+/* Product names are long: let them wrap, and keep the figure in view. */
+.card-rows dt { min-width: 0; }
+.exports-apart { margin: 8px 0 0; font-size: 13px; line-height: 1.4; }
+.controls .chips .chip { white-space: normal; text-align: left; }
+@media (min-width: 901px) {
+  .legend-key { gap: 3px; }
+}
+.exports-dot { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 3px; }
+.exports-districts { margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.5; }
+.exports-nodata { margin: 5px 0 0; font-size: 12.5px; gap: 8px; }
+.exports-nodata::before { flex: none; width: 14px; height: 14px; border-radius: 4px; }
+.exports-lines { margin-top: 5px; }

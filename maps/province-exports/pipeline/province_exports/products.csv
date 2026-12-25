@@ -1,0 +1,120 @@
+code,family,en,it,official_en,official_it
+AA011,food,"Vegetables, cereals and flowers","Ortaggi, cereali e fiori",Non-perennial crops,Prodotti di colture agricole non permanenti
+AA012,food,"Fruit, grapes and nuts","Frutta, uva e frutta a guscio",Perennial crops,Prodotti di colture permanenti
+AA013,food,Live plants,Piante vive,"Planting material: live plants, bulbs, tubers and roots, cuttings and slips",Piante vive
+AA014,food,Live animals and eggs,Animali vivi e uova,Live animals and animal products,Animali vivi e prodotti di origine animale
+AA021,food,Forest trees,Piante forestali,Forest trees and nursery services,Piante forestali e altri prodotti della silvicoltura
+AA022,food,Raw timber,Legno grezzo,Wood in the rough,Legno grezzo
+AA023,food,"Foliage, mushrooms and other wild products","Fronde, funghi e altri prodotti spontanei",Wild growing non-wood products,Prodotti vegetali di bosco non legnosi
+AA030,food,Fish and seafood,Pesce e prodotti della pesca,Fish and other fishing products,Pesci e altri prodotti della pesca; prodotti dell'acquacoltura
+BB051,raw,Hard coal,Antracite,Hard coal,Antracite
+BB052,raw,Lignite,Lignite,Lignite,Lignite
+BB061,raw,Crude oil,Petrolio greggio,Crude petroleum,Petrolio greggio
+BB062,raw,Natural gas,Gas naturale,"Natural gas, liquefied or in gaseous state",Gas naturale
+BB071,raw,Iron ore,Minerali di ferro,Iron ores,Minerali metalliferi ferrosi
+BB072,raw,Ores of other metals,Minerali di altri metalli,Non-ferrous metal ores,Minerali metalliferi non ferrosi
+BB081,raw,"Stone, sand and clay","Pietra, sabbia e argilla","Stone, sand and clay","Pietra, sabbia e argilla"
+BB089,raw,Salt and other minerals,Sale e altri minerali,Mining and quarrying products n.e.c.,Minerali di cave e miniere n.c.a.
+CA101,food,Meat and cured meats,Carne e salumi,Preserved meat and meat products,Carne lavorata e conservata e prodotti a base di carne
+CA102,food,Preserved fish,Pesce conservato,"Processed and preserved fish, crustaceans and molluscs","Pesce, crostacei e molluschi lavorati e conservati"
+CA103,food,Preserved fruit and vegetables,Frutta e ortaggi conservati,Processed and preserved fruit and vegetables,Frutta e ortaggi lavorati e conservati
+CA104,food,Oils and fats,Oli e grassi,Vegetable and animal oils and fats,Oli e grassi vegetali e animali
+CA105,food,Cheese and dairy,Formaggi e latticini,Dairy products,Prodotti delle industrie lattiero-casearie
+CA106,food,"Flour, rice and starch","Farine, riso e amidi","Grain mill products, starches and starch products","Prodotti della lavorazione di granaglie, amidi e prodotti amidacei"
+CA107,food,"Pasta, bread and biscuits","Pasta, pane e biscotti",Bakery and farinaceous products,Prodotti da forno e farinacei
+CA108,food,"Coffee, chocolate, sauces and other food","Caffè, cioccolato, salse e altri alimenti",Other food products,Altri prodotti alimentari
+CA109,food,Animal feed,Mangimi,Prepared animal feeds,Prodotti per l'alimentazione degli animali
+CA110,food,Wine and other drinks,Vino e altre bevande,Beverages,Bevande
+CA120,food,Tobacco products,Tabacco lavorato,Tobacco products,Tabacco
+CB131,fashion,Yarn,Filati,Textile yarn and thread,Filati di fibre tessili
+CB132,fashion,Woven fabrics,Tessuti,Woven textiles,Tessuti
+CB139,fashion,Other textiles,Altri prodotti tessili,Other textiles,Altri prodotti tessili
+CB141,fashion,Clothes,Abbigliamento,"Wearing apparel, except fur apparel","Articoli di abbigliamento, escluso l'abbigliamento in pelliccia"
+CB142,fashion,Fur clothes,Pellicce,Articles of fur,Articoli di abbigliamento in pelliccia
+CB143,fashion,Knitwear,Maglieria,Knitted and crocheted apparel,Articoli di maglieria
+CB151,fashion,"Leather, bags and luggage","Pelli, borse e valigie",Tanned and dressed leather,"Cuoio conciato e lavorato; articoli da viaggio, borse, pelletteria e selleria; pellicce preparate e tinte"
+CB152,fashion,Shoes,Calzature,Footwear,Calzature
+CC161,other,Sawn wood,Legno segato,"Wood, sawn and planed",Legno tagliato e piallato
+CC162,other,"Panels, doors and other wood products","Pannelli, porte e altri prodotti in legno","Products of wood, cork, straw and plaiting materials","Prodotti in legno, sughero, paglia e materiali da intreccio"
+CC171,other,Paper and pulp,Carta e pasta di carta,"Pulp, paper and paperboard","Pasta-carta, carta e cartone"
+CC172,other,"Tissue, boxes and other paper products","Fazzoletti, scatole e altri articoli di carta",Articles of paper and paperboard,Articoli di carta e di cartone
+CC181,other,Printing,Prodotti della stampa,Printing services and services related to printing,Prodotti della stampa
+CD191,raw,Coke,Coke,Coke oven products,Prodotti di cokeria
+CD192,raw,Refined oil products,Prodotti petroliferi raffinati,Refined petroleum products,Prodotti derivanti dalla raffinazione del petrolio
+CE201,raw,Basic chemicals and plastics,Chimica di base e materie plastiche,"Basic chemicals, fertilisers and nitrogen compounds, plastics and synthetic rubber in primary forms","Prodotti chimici di base, fertilizzanti e composti azotati, materie plastiche e gomma sintetica in forme primarie"
+CE202,raw,Pesticides,Agrofarmaci,Pesticides and other agrochemical products,Agrofarmaci e altri prodotti chimici per l'agricoltura
+CE203,raw,"Paints, inks and varnishes","Vernici, inchiostri e smalti","Paints, varnishes and similar coatings, printing ink and mastics","Pitture, vernici e smalti, inchiostri da stampa e adesivi sintetici (mastici)"
+CE204,raw,"Cosmetics, soap and detergents","Cosmetici, saponi e detergenti","Soap and detergents, cleaning and polishing preparations, perfumes and toilet preparations","Saponi e detergenti, prodotti per la pulizia e la lucidatura, profumi e cosmetici"
+CE205,raw,"Glues, essential oils and other chemicals","Colle, oli essenziali e altra chimica",Other chemical products,Altri prodotti chimici
+CE206,raw,Man-made fibres,Fibre artificiali,Man-made fibres,Fibre sintetiche e artificiali
+CF211,medicines,Active ingredients for medicines,Principi attivi per farmaci,Basic pharmaceutical products,Prodotti farmaceutici di base
+CF212,medicines,Medicines,Medicinali,Pharmaceutical preparations,Medicinali e preparati farmaceutici
+CG221,other,Rubber products,Articoli in gomma,Rubber products,Articoli in gomma
+CG222,other,Plastic products,Articoli in plastica,Plastics products,Articoli in materie plastiche
+CG231,other,Glass,Vetro,Glass and glass products,Vetro e prodotti in vetro
+CG232,other,Heat-resistant materials,Prodotti refrattari,Refractory products,Prodotti refrattari
+CG233,other,Ceramic tiles and bricks,Piastrelle e laterizi,Clay building materials,Materiali da costruzione in terracotta
+CG234,other,Sanitary ware and other ceramics,Sanitari e altre ceramiche,Other porcelain and ceramic products,Altri prodotti in porcellana e in ceramica
+CG235,other,"Cement, lime and plaster","Cemento, calce e gesso","Cement, lime and plaster","Cemento, calce e gesso"
+CG236,other,Concrete products,Prodotti in calcestruzzo,"Articles of concrete, cement and plaster","Prodotti in calcestruzzo, cemento e gesso"
+CG237,other,Cut stone and marble,Marmo e pietre lavorate,"Cut, shaped and finished stone","Pietre tagliate, modellate e finite"
+CG239,other,Abrasives and other mineral products,Abrasivi e altri prodotti minerali,Other non-metallic mineral products,Prodotti abrasivi e di minerali non metalliferi n.c.a.
+CH241,metals,Iron and steel,Ferro e acciaio,Basic iron and steel and ferro-alloys,Prodotti della siderurgia
+CH242,metals,Steel tubes and pipes,Tubi in acciaio,"Tubes, pipes, hollow profiles and related fittings, of steel","Tubi, condotti, profilati cavi e relativi accessori in acciaio (esclusi quelli in acciaio colato)"
+CH243,metals,"Steel bars, wire and strip","Barre, fili e nastri in acciaio",Other products of the first processing of steel,Altri prodotti della prima trasformazione dell'acciaio
+CH244,metals,"Gold, aluminium, copper and other metals","Oro, alluminio, rame e altri metalli",Basic precious and other non-ferrous metals,Metalli di base preziosi e altri metalli non ferrosi; combustibili nucleari
+CH245,metals,Metal castings,Prodotti di fonderia,Casting services of metals,Prodotti della fusione della ghisa e dell'acciaio
+CH251,metals,"Metal structures, doors and windows","Strutture, porte e finestre in metallo",Structural metal products,Elementi da costruzione in metallo
+CH252,metals,"Metal tanks, radiators and boilers","Serbatoi, radiatori e caldaie","Tanks, reservoirs and containers of metal","Cisterne, serbatoi, radiatori e contenitori in metallo"
+CH253,metals,Steam generators,Generatori di vapore,"Steam generators, except central heating hot water boilers","Generatori di vapore, esclusi i contenitori in metallo per caldaie per il riscaldamento centrale ad acqua calda"
+CH254,metals,Weapons and ammunition,Armi e munizioni,Weapons and ammunition,Armi e munizioni
+CH257,metals,"Cutlery, tools, locks and hinges","Coltelli, utensili, serrature e cerniere","Cutlery, tools and general hardware","Articoli di coltelleria, utensili e oggetti di ferramenta"
+CH259,metals,Other metal products,Altri prodotti in metallo,Other fabricated metal products,Altri prodotti in metallo
+CI261,machines,Microchips and electronic components,Microchip e componenti elettronici,Electronic components and boards,Componenti elettronici e schede elettroniche
+CI262,machines,Computers,Computer,Computers and peripheral equipment,Computer e unità periferiche
+CI263,machines,Phones and communication equipment,Telefoni e apparecchi per telecomunicazioni,Communication equipment,Apparecchiature per le telecomunicazioni
+CI264,machines,Audio and video equipment,Apparecchi audio e video,Consumer electronics,Prodotti di elettronica di consumo audio e video
+CI265,machines,Measuring instruments and watches,Strumenti di misura e orologi,"Measuring, testing and navigating equipment","Strumenti e apparecchi di misurazione, prova e navigazione; orologi"
+CI266,machines,Electromedical equipment,Apparecchi elettromedicali,"Irradiation, electromedical and electrotherapeutic equipment","Strumenti per irradiazione, apparecchiature elettromedicali ed elettroterapeutiche"
+CI267,machines,Optical instruments and cameras,Strumenti ottici e fotografici,Optical instruments and photographic equipment,Strumenti ottici e attrezzature fotografiche
+CI268,machines,Magnetic and optical media,Supporti magnetici e ottici,Magnetic and optical media,Supporti magnetici e ottici
+CJ271,machines,"Electric motors, transformers and switchgear","Motori elettrici, trasformatori e quadri","Electric motors, generators, transformers and electricity distribution and control apparatus","Motori, generatori e trasformatori elettrici; apparecchiature per la distribuzione e il controllo dell'elettricità"
+CJ272,machines,Batteries,Batterie e pile,Batteries and accumulators,Batterie di pile e accumulatori elettrici
+CJ273,machines,Cables and wiring,Cavi e cablaggi,Wiring and wiring devices,Apparecchiature di cablaggio
+CJ274,machines,Lighting,Illuminazione,Electric lighting equipment,Apparecchiature per illuminazione
+CJ275,machines,Household appliances,Elettrodomestici,Domestic appliances,Apparecchi per uso domestico
+CJ279,machines,Other electrical equipment,Altre apparecchiature elettriche,Other electrical equipment,Altre apparecchiature elettriche
+CK281,machines,"Engines, pumps, taps and valves","Motori, pompe, rubinetti e valvole",General-purpose machinery,Macchine di impiego generale
+CK282,machines,"Heating, cooling, lifting and packaging machines","Macchine per riscaldare, raffreddare, sollevare e imballare",Other general-purpose machinery,Altre macchine di impiego generale
+CK283,machines,Farm machinery,Macchine agricole,Agricultural and forestry machinery,Macchine per l'agricoltura e la silvicoltura
+CK284,machines,Machine tools,Macchine utensili,Metal forming machinery and machine tools,Macchine per la formatura dei metalli e altre macchine utensili
+CK289,machines,Machines for specific industries,Macchine per industrie specifiche,Other special-purpose machinery,Altre macchine per impieghi speciali
+CL291,vehicles,Cars and other motor vehicles,Auto e altri autoveicoli,Motor vehicles,Autoveicoli
+CL292,vehicles,Vehicle bodies and trailers,Carrozzerie e rimorchi,Bodies (coachwork) for motor vehicles,Carrozzerie per autoveicoli; rimorchi e semirimorchi
+CL293,vehicles,Vehicle parts,Componenti per autoveicoli,Parts and accessories for motor vehicles,Parti e accessori per autoveicoli e loro motori
+CL301,vehicles,Ships and boats,Navi e barche,Ships and boats,Navi e imbarcazioni
+CL302,vehicles,Trains,Treni,Railway locomotives and rolling stock,Locomotive e materiale rotabile ferro-tranviario
+CL303,vehicles,Aircraft and spacecraft,Aerei e veicoli spaziali,Air and spacecraft and related machinery,"Aeromobili, veicoli spaziali e relativi dispositivi"
+CL309,vehicles,Motorcycles and bicycles,Moto e biciclette,Transport equipment n.e.c.,Mezzi di trasporto n.c.a.
+CM310,other,Furniture,Mobili,Furniture,Mobili
+CM321,fashion,Jewellery,Gioielli e bigiotteria,"Jewellery, bijouterie and related articles","Gioielleria, bigiotteria e articoli connessi; pietre preziose lavorate"
+CM322,other,Musical instruments,Strumenti musicali,Musical instruments,Strumenti musicali
+CM323,other,Sports goods,Articoli sportivi,Sports goods,Articoli sportivi
+CM324,other,Toys and games,Giochi e giocattoli,Games and toys,Giochi e giocattoli
+CM325,other,"Glasses, and medical and dental supplies","Occhiali, articoli medici e dentistici",Medical and dental instruments and supplies,Strumenti e forniture mediche e dentistiche
+CM329,other,Other manufactured goods,Altri manufatti,Manufactured goods n.e.c.,Altri prodotti delle industrie manifatturiere n.c.a.
+DD351,raw,Electricity,Energia elettrica,"Electricity, transmission and distribution services",Energia elettrica
+DD352,raw,Manufactured gas,Gas manifatturato,Manufactured gas,Gas manufatti e combustibili gassosi
+EE370,other,Sewage sludge,Fanghi di depurazione,Sewerage services,Acque e fanghi di depurazione
+EE381,other,Waste and scrap,Rifiuti e rottami,Waste,Rifiuti
+EE382,other,Treated waste,Rifiuti trattati,Waste treatment and disposal services,Prodotti del trattamento e dello smaltimento dei rifiuti
+EE383,other,Recovered materials,Materiali recuperati,Materials recovery services,Prodotti del recupero dei materiali (esclusi prodotti nuovi derivanti da materie prime secondarie)
+JA581,other,Books and magazines,Libri e riviste,"Publishing services of books, periodicals and other publishing services","Libri, periodici e prodotti di altre attività editoriali"
+JA582,other,Computer games and software,Videogiochi e software,Software publishing services,Giochi per computer e altri software a pacchetto
+JA591,other,"Films, video and television","Film, video e televisione","Motion picture, video and television programme services","Prodotti delle attività cinematografiche, video e televisive"
+JA592,other,Recorded music,Musica registrata,Sound recording and music publishing services,Prodotti dell'editoria musicale e supporti per la registrazione sonora
+MC742,other,Photographs,Fotografie,Photographic services,Prodotti delle attività fotografiche
+RR900,other,Works of art,Opere d'arte,"Creative, arts and entertainment services","Prodotti delle attività creative, artistiche e d'intrattenimento"
+RR910,other,Museum and collectors' pieces,Pezzi da museo e da collezione,"Library, archive, museum and other cultural services","Prodotti delle attività di biblioteche, archivi, musei e di altre attività culturali"
+SS960,other,Other services,Altri servizi,Other personal services,Prodotti di altre attività di servizi per la persona
+VV899,none,"Supplies for ships and planes, returned goods and the like","Provviste per navi e aerei, merci di ritorno e simili",,"Merci dichiarate come provviste di bordo, merci nazionali di ritorno e respinte, merci varie"
