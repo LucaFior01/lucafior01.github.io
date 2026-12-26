@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { EU, MEMBERS, Market, isPartOf, type Data } from "./market";
+import { EU, MEMBERS, Market, isPartOf, isSilent, type Data } from "./market";
 import { trend } from "./trend";
 import { PRODUCTS, STORIES, UI, money, summary } from "./words";
 
@@ -13,7 +13,8 @@ const SMALL: Data = {
   source: "invented",
   years: [2022, 2023],
   countries: ["CHL", "CHN", "FRA", "ITA"],
-  silent: { "2022": [], "2023": [] },
+  editions: { salt: "HS07" },
+  silent: { HS07: { "2022": ["CHL"], "2023": [] }, HS12: { "2022": ["ITA"], "2023": [] } },
   flows: { salt: [[3, 2, 0, 5000], [3, 1, 0, 3000], [2, 1, 0, 9000], [2, 0, 0, 3000], [1, 3, 0, 500]] },
 };
 
@@ -66,6 +67,13 @@ describe("market", () => {
     expect(() => new Market(SMALL, "salt", 1999, true)).toThrow();
   });
 
+  it("looks for missing reports in the product's own edition", () => {
+    expect(["CHL", "ITA"].map((code) => isSilent(SMALL, "salt", 2022, code))).toEqual([true, false]);
+    expect(isSilent(SMALL, "salt", 2023, "CHL")).toBe(false);
+    expect(isSilent(data, "batteries", 2012, "IND")).toBe(true);
+    expect(isSilent(data, "chips", 2012, "IND")).toBe(false);
+  });
+
   it("has the EU's 27 members", () => {
     expect(MEMBERS.size).toBe(27);
     for (const member of MEMBERS) expect(data.countries).toContain(member);
@@ -89,6 +97,10 @@ describe("words", () => {
 
   it("the stories' claims hold in the data", () => {
     expect(market("batteries", 2023).lost(EU, "CHN")).toBeGreaterThan(2 * market("batteries", 2017).lost(EU, "CHN"));
+    // China's share fell first, and in 2017 South Korea sold the EU more.
+    expect(market("batteries", 2017).lost(EU, "CHN")).toBeLessThan(market("batteries", 2012).lost(EU, "CHN"));
+    expect(market("batteries", 2012).biggest(EU)?.seller).toBe("CHN");
+    expect(market("batteries", 2017).biggest(EU)?.seller).toBe("KOR");
     const magnets = market("magnets", 2023);
     expect(magnets.lost("JPN", "CHN")).toBeLessThan(Math.min(magnets.lost(EU, "CHN"), magnets.lost("USA", "CHN")));
     const chips = market("chips", 2023);
@@ -111,6 +123,18 @@ describe("words", () => {
 });
 
 describe("trend", () => {
+  const labelled = (current: number): string[] => {
+    const points = [2012, 2013, 2014, 2015, 2016].map((year) => ({ year, share: 0.5 }));
+    return [...trend(points, current, "#000", "en").matchAll(/labelled">[^]*?trend-year"[^>]*>(\d+)/g)].map((match) => match[1] ?? "");
+  };
+
+  it("leaves out the first or last label where it would touch the current one", () => {
+    expect(labelled(2014)).toEqual(["2012", "2014", "2016"]);
+    expect(labelled(2013)).toEqual(["2013", "2016"]);
+    expect(labelled(2016)).toEqual(["2012", "2016"]);
+    expect(labelled(2015)).toEqual(["2012", "2015"]);
+  });
+
   it("breaks the line where a year is missing", () => {
     const points = [0.1, null, 0.3, 0.4].map((share, index) => ({ year: 2020 + index, share }));
     const path = /<path d="([^"]*)"/.exec(trend(points, 2023, "#000", "en"))?.[1] ?? "";

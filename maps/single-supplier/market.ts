@@ -5,8 +5,10 @@ export interface Data {
   source: string;
   years: number[];
   countries: string[];
-  /** For each year, the countries that seem not to have reported their trade. */
-  silent: Record<string, string[]>;
+  /** For each product, the edition of the customs codes it was taken from. */
+  editions: Record<string, string>;
+  /** For each edition and year, the countries whose reports seem to be missing from it. */
+  silent: Record<string, Record<string, string[]>>;
   /** For each product: [buyer, seller, one value per year], countries by position, thousands of dollars. */
   flows: Record<string, number[][]>;
 }
@@ -114,6 +116,11 @@ export class Market {
       .slice(0, count)
       .map(([name]) => name);
   }
+}
+
+/** Whether a country's own reports seem to be missing, so that its figures come from its partners. */
+export function isSilent(data: Data, product: string, year: number, country: string): boolean {
+  return data.silent[data.editions[product] ?? ""]?.[year]?.includes(country) ?? false;
 }
 
 /** Whether `country` is `whole`, or a member of it when `whole` is the EU. */

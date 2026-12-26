@@ -26,11 +26,12 @@ export function trend(points: readonly Point[], current: number, colour: string,
     broken = share === null;
   });
   const last = points.length - 1;
+  const now = points.findIndex(({ year }) => year === current);
   const anchor = (index: number): string => (index === 0 ? "start" : index === last ? "end" : "middle");
   const marks = points
     .map(({ year, share }, index) => {
       if (share === null) return "";
-      const labelled = index === 0 || index === last || year === current;
+      const labelled = index === now || ((index === 0 || index === last) && Math.abs(index - now) > 1);
       const text = formatShare(lang, share);
       return `<g class="trend-point${labelled ? " labelled" : ""}">
         <rect x="${(x(index) - step / 2).toFixed(1)}" y="0" width="${step.toFixed(1)}" height="${HEIGHT}" fill="transparent"/>

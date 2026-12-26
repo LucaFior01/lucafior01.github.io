@@ -15,13 +15,13 @@ from single_supplier.products import PRODUCTS
 from single_supplier.silent import silent
 
 VERSION = "202601"
-# The 2012 edition of the customs codes, although a 2017 one exists. Countries move to a new
-# edition years apart, and the file of an edition leaves out reports made in older ones: for 2017,
-# the 2017 file has 17% fewer pairs of trading countries than the 2012 one. The codes of the nine
-# products are the same in both.
-EDITION = "HS12"
-# 2024 is in the download but incomplete: 7% fewer pairs of countries than 2023.
-YEARS = tuple(range(2017, 2024))
+# Editions of the customs codes. Countries move to a new one years apart, and the file of an edition
+# leaves out reports made in older ones: for 2012, the 2012 file has 17% fewer pairs of trading
+# countries than the 2007 one. So use the older file wherever it has the product. Lithium-ion
+# batteries got a code of their own only in 2012. The other products have the same codes in both.
+EDITIONS = {product: "HS12" if product == "batteries" else "HS07" for product in PRODUCTS}
+# 2024 is in the downloads but incomplete: 7% fewer pairs of countries than 2023.
+YEARS = tuple(range(2012, 2024))
 
 type Data = dict[str, object]
 
@@ -38,16 +38,20 @@ def read_places(archive: zipfile.ZipFile, shapes: frozenset[str]) -> dict[int, s
         return {int(row["country_code"]): shape_of(row["country_iso3"], shapes) for row in rows}
 
 
-def read_year(archive: zipfile.ZipFile, year: int) -> pl.DataFrame:
+def read_year(archive: zipfile.ZipFile, edition: str, year: int) -> pl.DataFrame:
     """One year of the file: seller i, buyer j, code k, value v."""
-    raw = archive.read(f"BACI_{EDITION}_Y{year}_V{VERSION}.csv")
+    raw = archive.read(f"BACI_{edition}_Y{year}_V{VERSION}.csv")
     columns = {"i": pl.Int64, "j": pl.Int64, "k": pl.String, "v": pl.Float64}
     table = pl.read_csv(raw, columns=list(columns), schema_overrides=columns)
     return table.with_columns(t=pl.lit(year))
 
 
-def only_products(table: pl.DataFrame) -> pl.DataFrame:
-    return table.filter(pl.col("k").is_in([code for codes in PRODUCTS.values() for code in codes]))
+def only_products(table: pl.DataFrame, edition: str) -> pl.DataFrame:
+    """The products that are taken from this edition."""
+    codes = [
+        code for name, group in PRODUCTS.items() if EDITIONS[name] == edition for code in group
+    ]
+    return table.filter(pl.col("k").is_in(codes))
 
 
 def silent_places(table: pl.DataFrame, places: Mapping[int, str]) -> list[str]:
@@ -79,7 +83,7 @@ def combine(rows: pl.DataFrame, places: Mapping[int, str]) -> pl.DataFrame:
     )
 
 
-def pack(table: pl.DataFrame, unreported: Mapping[int, list[str]]) -> Data:
+def pack(table: pl.DataFrame, unreported: Mapping[str, Mapping[int, list[str]]]) -> Data:
     """What the page loads. A flow is [buyer, seller, one value per year], countries by position."""
     countries = sorted(set(table["buyer"]) | set(table["seller"]))
     position = {code: index for index, code in enumerate(countries)}
@@ -91,7 +95,11 @@ def pack(table: pl.DataFrame, unreported: Mapping[int, list[str]]) -> Data:
         "source": f"CEPII, BACI, version {VERSION}",
         "years": list(YEARS),
         "countries": countries,
-        "silent": {str(year): codes for year, codes in unreported.items()},
+        "editions": EDITIONS,
+        "silent": {
+            edition: {str(year): codes for year, codes in years.items()}
+            for edition, years in unreported.items()
+        },
         "flows": {
             product: [
                 [position[buyer], position[seller], *line]
@@ -103,13 +111,19 @@ def pack(table: pl.DataFrame, unreported: Mapping[int, list[str]]) -> Data:
     }
 
 
-def build(download: Path, boundaries: Path) -> Data:
-    with zipfile.ZipFile(download) as archive:
-        places = read_places(archive, read_shapes(boundaries))
-        rows: list[pl.DataFrame] = []
-        unreported: dict[int, list[str]] = {}
-        for year in YEARS:
-            table = read_year(archive, year)
-            unreported[year] = silent_places(table, places)
-            rows.append(only_products(table))
-    return pack(combine(pl.concat(rows), places), unreported)
+def build(downloads: Mapping[str, Path], boundaries: Path) -> Data:
+    """`downloads`: the zip file of each edition."""
+    shapes = read_shapes(boundaries)
+    tables: list[pl.DataFrame] = []
+    unreported: dict[str, dict[int, list[str]]] = {}
+    for edition in sorted(set(EDITIONS.values())):
+        with zipfile.ZipFile(downloads[edition]) as archive:
+            places = read_places(archive, shapes)
+            rows: list[pl.DataFrame] = []
+            unreported[edition] = {}
+            for year in YEARS:
+                table = read_year(archive, edition, year)
+                unreported[edition][year] = silent_places(table, places)
+                rows.append(only_products(table, edition))
+        tables.append(combine(pl.concat(rows), places))
+    return pack(pl.concat(tables), unreported)

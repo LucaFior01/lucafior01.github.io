@@ -22,6 +22,7 @@ export const about = (lang: Language): string =>
     <li>La produzione interna, e ciò che arriva dentro altri prodotti, come i chip nei telefoni.</li>
     <li>Gallio e germanio. I codici doganali li uniscono al niobio e ad altri metalli, quindi il risultato sarebbe falso.</li>
     <li>Il commercio tra due paesi che non lo comunicano. Dal 2022 vale per la Russia, e nel 2023 per circa 30 paesi. Li riconosciamo dagli zeri tra loro, non da un elenco ufficiale, e la scheda del paese lo segnala.</li>
+    <li>Una parte delle batterie nel 2012. Il codice delle batterie al litio nacque quell'anno, e circa 50 paesi usavano ancora i codici precedenti. Mancano solo gli scambi tra due di loro, che pesano poco. I valori del 2012 per Taiwan e la Malesia sembrano però troppo alti. Senza quel codice, la mappa non può partire prima.</li>
     <li>Il 2024, perché mancano ancora i dati di alcuni paesi.</li>
   </ul>
   <p>*I dati ONU non nominano Taiwan. Usiamo la voce "Altra Asia, non specificata altrove", che secondo il CEPII è quasi tutta Taiwan.</p>
@@ -47,6 +48,7 @@ export const about = (lang: Language): string =>
     <li>Production at home, and what arrives inside other products, such as chips in phones.</li>
     <li>Gallium and germanium. Customs codes mix them with niobium and other metals, so the result would be false.</li>
     <li>Trade between two countries that both don't report it. That includes Russia since 2022, and about 30 countries in 2023. We recognise them by the zeros between them, not from an official list, and the country's card says so.</li>
+    <li>Some of the batteries in 2012. Lithium-ion batteries got their own customs code that year, and about 50 countries still used the older codes. Only trade between two of them is missing, which is little, but the 2012 figures for Taiwan and Malaysia look too high. Without that code, the map can't start earlier.</li>
     <li>2024, because some countries' figures are still missing.</li>
   </ul>
   <p>*UN data doesn't name Taiwan. We use its category "Other Asia, not elsewhere specified", which CEPII says is almost all Taiwan.</p>

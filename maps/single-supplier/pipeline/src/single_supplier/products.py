@@ -1,4 +1,4 @@
-"""The nine products, as codes of the Harmonized System, 2012 edition."""
+"""The nine products, as codes of the Harmonized System. They are the same in every edition that has them."""
 
 PRODUCTS: dict[str, tuple[str, ...]] = {
     "chips": ("854231", "854232", "854233", "854239", "854290"),

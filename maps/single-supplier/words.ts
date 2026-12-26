@@ -133,8 +133,8 @@ export const UI = {
     it: "Vende più di quanto compra di questo prodotto. Può comunque dipendere da altri per alcuni tipi.",
   },
   note_silent: {
-    en: "It seems not to have reported its trade in {year}. These figures come from its partners, so what it bought from other countries that didn't report is missing.",
-    it: "Sembra che non abbia comunicato il suo commercio nel {year}. Le cifre vengono dai suoi partner, quindi manca ciò che ha comprato da altri paesi che non lo comunicano.",
+    en: "It seems not to have reported its trade in {year}, or only in older customs codes. These figures come from its partners, so what it bought from other countries in the same position is missing.",
+    it: "Sembra che non abbia comunicato il suo commercio nel {year}, o solo con codici doganali più vecchi. Le cifre vengono dai suoi partner, quindi manca ciò che ha comprato da altri paesi nella stessa situazione.",
   },
   note_taiwan: {
     en: "* UN trade data doesn't name Taiwan. This is its category \"Other Asia\", which is almost all Taiwan.",
@@ -196,11 +196,11 @@ export const STORIES: readonly Story[] = [
     off: null,
     chosen: EU,
     text: (lang, market) => {
-      const [before, after] = [2017, 2023].map((year) => pct(lang, market("batteries", year).lost(EU, "CHN")));
+      const [first, before, after] = [2012, 2017, 2023].map((year) => pct(lang, market("batteries", year).lost(EU, "CHN")));
       const growth = formatNumber(lang, (market("batteries", 2023).purchases.get(EU) ?? 0) / (market("batteries", 2017).purchases.get(EU) ?? 1));
       return lang === "it"
-        ? `Nel 2017 la Cina vendeva all'UE ${il(before)} delle batterie che l'UE importava. Nel 2023 era ${il(after)}, e nel frattempo le importazioni erano cresciute di ${growth} volte. Fai partire gli anni per vederlo.`
-        : `In 2017 China sold the EU ${before} of the batteries it imported. By 2023 it was ${after}, while imports had grown to ${growth} times as much. Play the years to watch it happen.`;
+        ? `Nel 2012 la Cina vendeva all'UE ${il(first)} delle batterie che l'UE importava. Nel 2017 era scesa al ${before}, dietro la Corea del Sud. Nel 2023 era ${il(after)}, e in quei sei anni le importazioni erano diventate ${growth} volte più grandi. Fai partire gli anni per vederlo.`
+        : `In 2012 China sold the EU ${first} of the batteries it imported. By 2017 it was down to ${before}, behind South Korea. By 2023 it was ${after}, and in those six years imports had grown to ${growth} times as much. Play the years to watch it happen.`;
     },
   },
   {

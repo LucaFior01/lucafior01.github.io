@@ -10,7 +10,7 @@ import { Slider } from "../../shared/slider";
 import { escapeHtml, formatShare, type Language, type Words } from "../../shared/words";
 import { about } from "./about";
 import flowsUrl from "./data/flows.json?url";
-import { ELSEWHERE, EU, MEMBERS, Market, isPartOf, type Data } from "./market";
+import { ELSEWHERE, EU, MEMBERS, Market, isPartOf, isSilent, type Data } from "./market";
 import "./style.css";
 import { trend } from "./trend";
 import { PRODUCTS, STORIES, UI, money, say, summary, withArticle, type Product, type Story } from "./words";
@@ -209,7 +209,7 @@ start(async () => {
     const lines: string[] = [];
     if (!now.judged(code)) return [`${heading}<p class="card-hint">${say(lang, "too_little", { year })}</p>`, []];
     if (now.netSeller(code)) lines.push(say(lang, "note_net_seller"));
-    if (data.silent[year]?.includes(code)) lines.push(say(lang, "note_silent", { year }));
+    if (isSilent(data, product.id, year, code)) lines.push(say(lang, "note_silent", { year }));
 
     const seller = off ?? first.seller;
     const share = off === null ? first.share : now.lost(code, off);
