@@ -1,4 +1,5 @@
-// Places worth a look. The figures are those of data/exports.json.
+// Places worth a look. The figures are those of data/exports.json, which names no companies.
+// Where a text names one, its source is in README.md and the text says the link is an inference.
 
 import type { Words } from "../../shared/words";
 import type { Mode } from "./main";
@@ -26,7 +27,6 @@ export const STORIES: readonly Story[] = [
     mode: "biggest",
   },
   {
-    // Sources in README.md. The link to IBM is an inference and the text must say so.
     id: "rome",
     label: { en: "When Rome exported computers", it: "Quando Roma esportava computer" },
     text: {
@@ -35,6 +35,50 @@ export const STORIES: readonly Story[] = [
     },
     province: "058",
     year: 1995,
+    mode: "biggest",
+  },
+  {
+    id: "frosinone",
+    label: { en: "Frosinone: TV tubes to medicines", it: "Frosinone: dai cinescopi ai medicinali" },
+    text: {
+      en: "Electronic components were 37% of exports in 1995, and nothing by 2008. Medicines went from 7% to 78% in 2025. The likely reason for the fall is the factory at Anagni, one of the world's big makers of television tubes, undone by flat screens. The figures name no companies.",
+      it: "I componenti elettronici erano il 37% dell'export nel 1995 e nulla nel 2008. I medicinali sono passati dal 7% al 78% nel 2025. La causa probabile del crollo è la fabbrica di Anagni, tra i grandi produttori mondiali di cinescopi, messa fuori gioco dagli schermi piatti. I dati non nominano le imprese.",
+    },
+    province: "060",
+    year: 1995,
+    mode: "biggest",
+  },
+  {
+    id: "ascoli",
+    label: { en: "Ascoli Piceno: one drug", it: "Ascoli Piceno: un solo farmaco" },
+    text: {
+      en: "Medicines jumped from 1.5 billion euros in 2021 to 9.3 billion in 2022, 89% of exports. By 2025 they were back to 1.2 billion. The likely reason is Paxlovid, the Covid pill that Pfizer made here. The figures name no companies.",
+      it: "I medicinali sono balzati da 1,5 miliardi di euro nel 2021 a 9,3 nel 2022, l'89% dell'export. Nel 2025 erano tornati a 1,2 miliardi. La causa probabile è il Paxlovid, la pillola contro il Covid che Pfizer produceva qui. I dati non nominano le imprese.",
+    },
+    province: "044",
+    year: 2022,
+    mode: "biggest",
+  },
+  {
+    id: "potenza",
+    label: { en: "Potenza: one car factory", it: "Potenza: una fabbrica di auto" },
+    text: {
+      en: "Cars reached 3.7 billion euros in 2016, 88% of exports. In 2025 they were 382 million. The likely reason is the Stellantis plant at Melfi, once Fiat's: the Bank of Italy says its output fell by 47% in 2025 alone. The figures name no companies.",
+      it: "Le auto sono arrivate a 3,7 miliardi di euro nel 2016, l'88% dell'export. Nel 2025 erano 382 milioni. La causa probabile è lo stabilimento Stellantis di Melfi, un tempo Fiat: secondo la Banca d'Italia la sua produzione è calata del 47% nel solo 2025. I dati non nominano le imprese.",
+    },
+    province: "076",
+    year: 2016,
+    mode: "biggest",
+  },
+  {
+    id: "matera",
+    label: { en: "Matera and Bari: the sofas", it: "Matera e Bari: i divani" },
+    text: {
+      en: "In 2003 furniture was 68% of Matera's exports and 29% of Bari's. In 2025 it is 12% and 7%. This is the sofa district, which shrank from 514 firms in 2003 to 162 in 2007.",
+      it: "Nel 2003 i mobili erano il 68% dell'export di Matera e il 29% di quello di Bari. Nel 2025 sono il 12% e il 7%. È il distretto del divano, sceso da 514 aziende nel 2003 a 162 nel 2007.",
+    },
+    province: "077",
+    year: 2003,
     mode: "biggest",
   },
   {

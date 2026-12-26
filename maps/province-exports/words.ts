@@ -42,7 +42,7 @@ export const TEXT = {
   apart: { en: "What sets it apart", it: "Che cosa la distingue" },
   one: { en: "Or see where one product comes from", it: "Oppure guarda da dove parte un prodotto" },
   districts: { en: "Industrial districts, 2011", it: "Distretti industriali, 2011" },
-  stories: { en: "Look at", it: "Guarda" },
+  stories: { en: "Or choose a story", it: "Oppure scegli una storia" },
   about_biggest: { en: "Each province's largest product group.", it: "Il gruppo di prodotti più venduto di ogni provincia." },
   about_apart: {
     en: "The product that most separates a province from Italy as a whole: both unusual and large.",

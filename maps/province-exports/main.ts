@@ -121,26 +121,26 @@ start(async () => {
     page.changed();
   });
 
+  // A list, not buttons: with nine stories the buttons pushed the text off the screen.
   const places = document.createElement("div");
-  const heading = document.createElement("h2");
-  const list = document.createElement("div");
-  list.className = "chips";
+  const storyField = document.createElement("label");
+  storyField.className = "field";
+  const heading = document.createElement("span");
+  const storySelect = document.createElement("select");
+  storyField.append(heading, storySelect);
   const text = document.createElement("p");
   text.setAttribute("aria-live", "polite");
-  places.append(heading, list, text);
-  const storyButtons = STORIES.map((entry) => ({
-    entry,
-    button: chip(list, () => {
-      story = story === entry ? null : entry;
-      if (story !== null) {
-        year = at(data.years, years.indexOf(entry.year));
-        slider.set(year);
-        mode = entry.mode;
-        page.choose(entry.province);
-      }
-      page.changed();
-    }),
-  }));
+  places.append(storyField, text);
+  storySelect.addEventListener("change", () => {
+    story = STORIES.find(({ id }) => id === storySelect.value) ?? null;
+    if (story !== null) {
+      year = at(data.years, years.indexOf(story.year));
+      slider.set(year);
+      mode = story.mode;
+      page.choose(story.province);
+    }
+    page.changed();
+  });
 
   let painted = ""; // what the map shows now, so that moving over it doesn't recolour it
   let lined = "";
@@ -209,6 +209,7 @@ start(async () => {
       fieldName.textContent = say(lang, "one");
       if (listed !== lang) {
         listed = lang;
+        storySelect.replaceChildren(new Option("–", ""), ...STORIES.map(({ id, label }) => new Option(label[lang], id)));
         const options = data.products
           .map(([code, family], index) => ({ code, family, name: productName(lang, index), size: at(at(data.years, data.years.length - 1).italy, index) }))
           // The tiny groups are in the figures but would only lengthen the list.
@@ -227,7 +228,7 @@ start(async () => {
       select.value = one === undefined ? "" : mode;
       press(districtButton, say(lang, "districts"), withDistricts);
       heading.textContent = say(lang, "stories");
-      for (const { entry, button } of storyButtons) press(button, entry.label[lang], entry === story);
+      storySelect.value = story?.id ?? "";
       text.textContent = story?.text[lang] ?? "";
       text.hidden = story === null;
 
