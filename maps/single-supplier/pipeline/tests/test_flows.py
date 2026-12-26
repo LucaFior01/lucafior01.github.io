@@ -1,3 +1,4 @@
+import itertools
 import json
 from pathlib import Path
 from typing import Any
@@ -6,7 +7,7 @@ import numpy as np
 import polars as pl
 import pytest
 
-from single_supplier.flows import YEARS, combine, pack, read_shapes
+from single_supplier.flows import EDITIONS, YEARS, combine, only_products, pack, read_shapes
 from single_supplier.places import shape_of
 from single_supplier.products import PRODUCTS
 from single_supplier.silent import silent
@@ -52,6 +53,12 @@ def test_no_code_is_in_two_products() -> None:
     assert len(codes) == len(set(codes))
 
 
+def test_each_product_comes_from_one_edition() -> None:
+    table = rows((2, 1, "850760", 10, 2020), (2, 1, "850511", 5, 2020), (2, 1, "010101", 1, 2020))
+    assert only_products(table, "HS12")["k"].to_list() == ["850760"]
+    assert only_products(table, "HS07")["k"].to_list() == ["850511"]
+
+
 def test_silent_countries_are_found_and_the_rest_are_not() -> None:
     # Twenty countries that all trade. Four stop reporting, so what they sell each other vanishes.
     trade = np.random.default_rng(7).uniform(1e6, 1e7, (20, 20))
@@ -86,9 +93,23 @@ def test_published_flows_are_well_formed(published: dict[str, Any]) -> None:
 
 
 def test_published_silent_countries(published: dict[str, Any]) -> None:
-    quiet = {int(year): set(codes) for year, codes in published["silent"].items()}
-    assert set(quiet) == set(YEARS)
-    # Russia stopped publishing its trade in 2022. The largest traders never did.
-    assert [year for year in YEARS if "RUS" in quiet[year]] == [2022, 2023]
-    for codes in quiet.values():
-        assert not codes & {"USA", "CHN", "DEU", "ITA", "JPN", "KOR", "TWN", "MEX", "VNM", "IND"}
+    assert published["editions"] == EDITIONS
+    assert set(published["silent"]) == set(EDITIONS.values())
+    never = {"USA", "CHN", "DEU", "ITA", "JPN", "KOR", "MEX", "VNM"}
+    for edition, years in published["silent"].items():
+        quiet = {int(year): set(codes) for year, codes in years.items()}
+        assert set(quiet) == set(YEARS)
+        # Russia stopped publishing its trade in 2022. The largest traders never did.
+        assert [year for year in YEARS if "RUS" in quiet[year]] == [2022, 2023]
+        for year, codes in quiet.items():
+            assert not codes & never
+            # India was late in moving to the 2012 codes, so that file misses its reports for 2012.
+            assert ("IND" in codes) == (edition == "HS12" and year == 2012)
+
+
+def test_no_year_stands_out(published: dict[str, Any]) -> None:
+    """A gap in the reports of one year would show as a jump in the number of flows."""
+    for flows in published["flows"].values():
+        counts = [sum(flow[2 + index] > 0 for flow in flows) for index in range(len(YEARS))]
+        for before, after in itertools.pairwise(counts):
+            assert 0.8 < after / before < 1.25
