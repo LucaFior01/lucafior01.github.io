@@ -1,8 +1,8 @@
 // What the page loads (data/towns.json, made by pipeline/) and the questions it asks of it.
 
 export interface Step {
-  /** Number of areas, without the small islands that stay alone. */
-  count: number;
+  /** An area joins another when at least this share of its commuters work there. */
+  threshold: number;
   /** Share of commuters who live and work in the same area. */
   inside: number;
   /** Share of towns, and of commuters, grouped with a province that isn't theirs. */
@@ -15,8 +15,10 @@ export interface Step {
   colour: number[];
   province: number[];
   areaInside: number[];
-  /** Towns that often change area when the flows are altered a little. */
-  uncertain: number[];
+  /** Share of towns that often change area when the flows are altered a little. */
+  unsteady: number;
+  /** Near-ties: town, the other area, commuters to the rest of its own area, commuters to the other. */
+  ties: [town: number, other: number, own: number, rival: number][];
 }
 
 export interface Data {
@@ -31,6 +33,9 @@ export interface Data {
   stay: number[];
   /** For each town, up to five others most people go to: town, people, town, people... */
   to: number[][];
+  /** For each town, up to five others most people come from, in the same form. */
+  from: number[][];
+  /** From the highest threshold to the lowest. Areas only join along the way. */
   steps: Step[];
 }
 
@@ -66,6 +71,19 @@ export function areaOf(data: Data, step: Step, town: number): AreaFacts {
     commuters += at(data.commuters, index);
   });
   return { area, main: at(step.main, area), towns, commuters, inside: at(step.areaInside, area), province: at(data.provinces, at(step.province, area))[0] };
+}
+
+/** The areas of the first step that make up this area, from the largest, by main town. */
+export function centresIn(data: Data, step: Step, area: number): number[] {
+  // Areas are numbered from the largest, so their main towns come in that order.
+  return at(data.steps, 0).main.filter((town) => at(step.area, town) === area);
+}
+
+/** Who comes to work in a town from elsewhere: all of them, and the five most common origins. */
+export function arrivals(data: Data, town: number): { people: number; from: Destination[] } {
+  const people = at(data.jobs, town) - at(data.stay, town);
+  const from = at(data.from, town);
+  return { people, from: Array.from({ length: from.length / 2 }, (_, k) => ({ town: at(from, 2 * k), share: at(from, 2 * k + 1) / people })) };
 }
 
 export interface Destination {

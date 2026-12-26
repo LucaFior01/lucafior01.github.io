@@ -1,4 +1,4 @@
-// Places worth a look, all at 107 areas. The figures come from the 2021 matrix.
+// Places worth a look. The figures come from the 2021 matrix.
 
 import type { Words } from "../../shared/words";
 
@@ -6,6 +6,8 @@ export interface Story {
   id: string;
   label: Words;
   text: Words;
+  /** The slider's step, when it isn't the opening one. */
+  threshold?: number;
   /** The town whose card opens. */
   town: string;
   box: [[number, number], [number, number]];
@@ -13,63 +15,55 @@ export interface Story {
 
 export const STORIES: readonly Story[] = [
   {
+    id: "milan",
+    label: { en: "Milan and Pavia", it: "Milano e Pavia" },
+    text: {
+      en: "One area reaches into nine provinces. Pavia and the towns around it are in it because 26% of their commuters work in Milan's area. Move the slider to 30% and Pavia stands on its own.",
+      it: "Un'area sola tocca nove province. Pavia e i comuni intorno ne fanno parte perché il 26% dei loro pendolari lavora nell'area di Milano. Sposta il cursore al 30% e Pavia sta da sola.",
+    },
+    town: "018110",
+    box: [[8.4, 44.75], [10.0, 46.0]],
+  },
+  {
+    id: "vercelli",
+    label: { en: "Vercelli on its own", it: "Vercelli da sola" },
+    text: {
+      en: "Vercelli's commuters who leave are split: 7% go to Turin's area and 6% to Novara's. Neither draws enough, so it keeps its own area at every step of the slider.",
+      it: "I pendolari di Vercelli che escono si dividono: il 7% va nell'area di Torino e il 6% in quella di Novara. Nessuna attira abbastanza, quindi Vercelli resta un'area a sé a ogni passo del cursore.",
+    },
+    town: "002158",
+    box: [[7.5, 44.95], [9.0, 45.95]],
+  },
+  {
     id: "florence",
-    label: { en: "Florence and Prato", it: "Firenze e Prato" },
+    label: { en: "Prato and Florence", it: "Prato e Firenze" },
     text: {
-      en: "Two provinces become one area, and most of the province of Pistoia joins them. One commuter in five from the province of Prato works in the province of Florence. Pistoia itself is uncertain.",
-      it: "Due province diventano un'area sola, e gran parte di quella di Pistoia si unisce. Un pendolare su cinque della provincia di Prato lavora in provincia di Firenze. Pistoia città è incerta.",
+      en: "One commuter in five from Prato's area works in Florence's. At 20% that is just short, and Prato stands alone. At 15%, shown here, Prato joins Florence, and Pistoia too.",
+      it: "Un pendolare su cinque dell'area di Prato lavora in quella di Firenze. Al 20% manca poco, e Prato sta da sola. Al 15%, come qui, Prato si unisce a Firenze, e anche Pistoia.",
     },
+    threshold: 0.15,
     town: "100005",
-    box: [[10.6, 43.45], [11.8, 44.25]],
+    box: [[10.5, 43.4], [11.9, 44.25]],
   },
   {
-    id: "treviso",
-    label: { en: "Treviso in pieces", it: "Treviso a pezzi" },
+    id: "tronto",
+    label: { en: "Across the Tronto", it: "Oltre il Tronto" },
     text: {
-      en: "No province is more divided. The city goes with Venice, the west with Bassano, and Conegliano has an area of its own. Much of it is hatched: here the answer is close to a tie.",
-      it: "Nessuna provincia è più divisa. La città va con Venezia, l'ovest con Bassano, e Conegliano ha un'area tutta sua. Molti comuni sono tratteggiati: qui la risposta è quasi in parità.",
+      en: "The river Tronto divides Marche from Abruzzo, but not their commuters. In the area of San Benedetto del Tronto, 44% of commuters live on the Abruzzo side.",
+      it: "Il fiume Tronto divide le Marche dall'Abruzzo, ma non i pendolari. Nell'area di San Benedetto del Tronto il 44% dei pendolari vive sul lato abruzzese.",
     },
-    town: "026086",
-    box: [[11.6, 45.4], [12.9, 46.15]],
-  },
-  {
-    id: "ferrara",
-    label: { en: "Across the Po", it: "Oltre il Po" },
-    text: {
-      en: "Rovigo is in Veneto and Ferrara in Emilia-Romagna, but the algorithm joins them. The tie is modest: 6% of commuters from the province of Rovigo cross the river to work in Ferrara's.",
-      it: "Rovigo è in Veneto e Ferrara in Emilia-Romagna, ma l'algoritmo le unisce. Il legame è modesto: il 6% dei pendolari della provincia di Rovigo passa il fiume per lavorare in quella di Ferrara.",
-    },
-    town: "029041",
-    box: [[11.1, 44.5], [12.6, 45.3]],
-  },
-  {
-    id: "matera",
-    label: { en: "Matera and Altamura", it: "Matera e Altamura" },
-    text: {
-      en: "One area across a regional border: Matera is in Basilicata, Altamura and Gravina in Apulia. All 100 altered runs keep them together.",
-      it: "Un'area sola a cavallo di un confine regionale: Matera è in Basilicata, Altamura e Gravina in Puglia. Tutte le 100 prove alterate le tengono insieme.",
-    },
-    town: "072004",
-    box: [[15.9, 40.15], [17.1, 41.1]],
-  },
-  {
-    id: "aosta",
-    label: { en: "Aosta and Ivrea", it: "Aosta e Ivrea" },
-    text: {
-      en: "Aosta Valley joins the area around Ivrea, in Piedmont. The tie is weak: only 2% of the valley's commuters work in the province of Turin. The method tends to pair small neighbours like these.",
-      it: "La Valle d'Aosta si unisce alla zona di Ivrea, in Piemonte. Il legame è debole: solo il 2% dei pendolari della valle lavora in provincia di Torino. Il metodo tende ad accoppiare vicini piccoli come questi.",
-    },
-    town: "007003",
-    box: [[6.7, 45.1], [8.2, 46.0]],
+    town: "044066",
+    box: [[13.2, 42.55], [14.3, 43.2]],
   },
   {
     id: "latina",
     label: { en: "South of Rome", it: "A sud di Roma" },
     text: {
-      en: "Rome's province loses its southern edge. Velletri, Anzio and Pomezia are grouped with Latina and Aprilia.",
-      it: "La provincia di Roma perde il bordo meridionale. Velletri, Anzio e Pomezia finiscono con Latina e Aprilia.",
+      en: "Anzio, Velletri and Pomezia are with Rome at every step. Latina joins them only at 20%, shown here: one commuter in five from its area works in Rome's.",
+      it: "Anzio, Velletri e Pomezia stanno con Roma a ogni passo. Latina si unisce solo al 20%, come qui: un pendolare su cinque della sua area lavora in quella di Roma.",
     },
-    town: "058111",
-    box: [[12.2, 41.15], [13.4, 42.0]],
+    threshold: 0.2,
+    town: "059011",
+    box: [[12.1, 41.1], [13.5, 42.1]],
   },
 ];
