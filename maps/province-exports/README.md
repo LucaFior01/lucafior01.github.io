@@ -45,6 +45,7 @@ uv run pytest
 - In 2025 one product is more than half of exports in 18 provinces. In 45, nothing reaches 20%.
 - "Biggest" and "apart" give a different product in 29 provinces.
 - Florence went from fabrics to leather goods to medicines, which jumped from 33% of its exports in 2024 to 56% in 2025.
+- Computers were Rome's biggest export in 1995: 460 million euros, 19% of Italy's. They peaked at 590 million in 1998 and were 37 million in 2001. The likely reason is IBM's plant at Santa Palomba, which made [AS/400 computers in 1988](https://www.techmonitor.ai/analysis/ibms_as400_the_inside_story/). Its unions wrote [in 1999](https://rsuibmsegrate.altervista.org/1999211e.htm) and [in 2003](https://rsuibmsegrate.altervista.org/2003500sv.htm) that IBM had decided to move that production to Ireland. In 2000 the plant, then assembling and testing servers, was [sold to Celestica](https://ec.europa.eu/competition/mergers/cases/decisions/m1841_en.pdf). The link is my inference: the figures name no companies.
 - Prato's fabrics fell from 55% to 20%, and clothes have come first since 2018.
 
 ISTAT's early ranking of provinces for 2025 used provisional figures. The map uses the final ones, in billions of euros:
@@ -58,7 +59,7 @@ ISTAT's early ranking of provinces for 2025 used provisional figures. The map us
 
 - **No exports by district.** I found no published figures, so the outlines are only a layer. The list is of 2011, the latest I found.
 - **The first place is often a near tie.** From 2024 to 2025 it changed in 20 provinces.
-- **It doesn't explain.** The figures say that medicines jumped in Florence, not why.
+- **The data don't explain.** The figures say that medicines jumped in Florence, not why.
 - **Where goods are made isn't always known.** Then ISTAT uses the province they were shipped or sold from.
 - **Value isn't work.** Refined gold is worth a lot with few jobs behind it, and follows the gold price.
 - **Some groups mix different things.** Glasses sit with medical supplies, gold with aluminium and copper.
