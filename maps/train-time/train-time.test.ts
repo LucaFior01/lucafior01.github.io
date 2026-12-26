@@ -124,7 +124,7 @@ describe("a name beside a place", () => {
   it("goes right, or left at the edge, and never over another", () => {
     expect(beside([50, 50], 5, 60, [], frame)).toEqual([55, 50]);
     expect(beside([180, 50], 5, 60, [], frame)).toEqual([115, 50]);
-    const right: Area = [55, 42, 115, 58];
+    const right: Area = [55, 46, 115, 54];
     expect(beside([50, 50], 5, 60, [right], frame)).toEqual([20, 37]);
     expect(beside([50, 50], 5, 60, [[0, 0, 200, 100]], frame)).toBeNull();
   });

@@ -80,7 +80,9 @@ def download() -> None:
         if source.path.exists():
             continue
         print("downloading", source.name)
-        request = urllib.request.Request(source.url, headers={"User-Agent": "Mozilla/5.0", "Accept": source.accept})
+        request = urllib.request.Request(
+            source.url, headers={"User-Agent": "Mozilla/5.0", "Accept": source.accept}
+        )
         partial = source.path.with_suffix(".partial")
         with urllib.request.urlopen(request, timeout=300) as answer, partial.open("wb") as file:
             shutil.copyfileobj(answer, file)

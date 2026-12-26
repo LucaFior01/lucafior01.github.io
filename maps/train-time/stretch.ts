@@ -13,7 +13,7 @@ const KM_PER_DEGREE = (KM_PER_RADIAN * Math.PI) / 180;
 /** Pixels. The smallest circle that can still be seen. */
 const LEAST = 1.8;
 /** The largest city's radius, against the shorter side of the map. */
-const LARGEST = 0.026;
+const LARGEST = 0.031;
 
 /**
  * The radius of a town's circle in pixels: its area stands for its residents.
@@ -21,7 +21,7 @@ const LARGEST = 0.026;
  * much less than the map does, so zooming in pulls them apart.
  */
 export function circle(residents: number, most: number, side: number, closer: number): number {
-  return Math.max(LEAST, LARGEST * side * Math.sqrt(residents / most)) * Math.max(1, closer) ** 0.35;
+  return Math.max(LEAST, LARGEST * side * Math.min(1, closer) * Math.sqrt(residents / most)) * Math.max(1, closer) ** 0.35;
 }
 
 export const reach = (minutes: number): number => ((minutes / 60) * KM_PER_HOUR) / KM_PER_DEGREE; // degrees
