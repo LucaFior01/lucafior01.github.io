@@ -46,6 +46,11 @@ uv run pytest
 - "Biggest" and "apart" give a different product in 29 provinces.
 - Florence went from fabrics to leather goods to medicines, which jumped from 33% of its exports in 2024 to 56% in 2025.
 - Computers were Rome's biggest export in 1995: 460 million euros, 19% of Italy's. They peaked at 590 million in 1998 and were 37 million in 2001. The likely reason is IBM's plant at Santa Palomba, which made [AS/400 computers in 1988](https://www.techmonitor.ai/analysis/ibms_as400_the_inside_story/). Its unions wrote [in 1999](https://rsuibmsegrate.altervista.org/1999211e.htm) and [in 2003](https://rsuibmsegrate.altervista.org/2003500sv.htm) that IBM had decided to move that production to Ireland. In 2000 the plant, then assembling and testing servers, was [sold to Celestica](https://ec.europa.eu/competition/mergers/cases/decisions/m1841_en.pdf). The link is my inference: the figures name no companies.
+- Four more changes, with their likely causes. These links are inferences too.
+  - **Frosinone:** electronic components fell from 37% of exports in 1995 to nothing by 2008. Anagni had [one of the world's big makers of television tubes](https://www.ilfattoquotidiano.it/2012/07/29/economia-e-politica-locale/309589/).
+  - **Ascoli Piceno:** medicines went from 1.5 billion euros in 2021 to 9.3 in 2022 and 1.2 in 2025. Bloomberg ties the boom to [Pfizer's plant and the Covid pill Paxlovid](https://www.bnnbloomberg.ca/mysterious-boom-in-italy-s-exports-to-china-was-driven-by-pfizer-anti-covid-drug-1.1927117).
+  - **Potenza:** cars went from 3.7 billion euros in 2016 to 382 million in 2025. The Bank of Italy reports [47% less output at Melfi in 2025](https://www.bancaditalia.it/pubblicazioni/economie-regionali/2026/2026-0017/index.html).
+  - **Matera and Bari:** furniture fell from 68% and 29% of exports in 2003 to 12% and 7%. The number of firms in the sofa district is [from Linkiesta](https://www.linkiesta.it/2012/03/cosi-hanno-ucciso-lindustria-del-divano-in-puglia/).
 - Prato's fabrics fell from 55% to 20%, and clothes have come first since 2018.
 
 ISTAT's early ranking of provinces for 2025 used provisional figures. The map uses the final ones, in billions of euros:
