@@ -17,6 +17,7 @@ The map publishes only travel times calculated from the timetables, never the ti
 | ARST, Sardinia's narrow-gauge lines | [Mobility Database](https://mobilitydatabase.org/) copy | 21 October 2026 | None found |
 | Regional trains of Emilia-Romagna | [Trenitalia's timetable in PDF](https://www.trenitalia.com/content/dam/trenitalia/allegati/info/orario-digitale/orari-regionali/Regionale_Emilia.pdf) | 10 March 2027 | None found |
 | Places of the stations that only the PDF names | [Trainline's list of stations](https://github.com/trainline-eu/stations) | | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), so the station places in `data/stations.json` are offered under ODbL too |
+| Residents of each town, 31 December 2021 | [ISTAT](https://esploradati.istat.it/databrowser/), dataflow `DF_DCSS_POPRES_SERIES_TV_1` | 26 December 2026 | CC BY 4.0 |
 | Town and province boundaries of 1 January 2022 | [ISTAT](https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2022/Limiti01012022_g.zip) | | CC BY 4.0 |
 
 The two files that end in December 2026 are read on an earlier Wednesday. None of the sources endorses the result.
@@ -42,6 +43,8 @@ The town outlines are those of the commuters map, `maps/commuters/data/towns.top
 - **Changes** take at least 8 minutes.
 - **Towns.** A town uses its own station with most long-distance trains. Without one, it uses the nearest within 10 km.
 - **Stretching.** Each station keeps its direction from the start. One hour is drawn as 100 km.
+- **Circles.** On the stretched map a town's circle has an area proportional to its residents, down to a smallest size. Larger towns are placed first, and a circle that would touch one already placed is drawn as a dot. Zooming in makes room for it.
+- **Several destinations.** Up to eight chosen places are shown together with their times.
 
 `data/from/<province>.bin` holds the journeys that start in one province: a row for each of its stations and a column for every station, 16 bits each (11 for minutes, 4 for changes, 1 for a bus). The numbers are stored as differences between neighbours, which halves the compressed size.
 

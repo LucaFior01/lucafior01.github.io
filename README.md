@@ -45,11 +45,12 @@ A map creates one `Page` (`shared/page.ts`) with its title, its "About" text and
 
 | File | What it offers |
 | --- | --- |
-| `map.ts` | Coloured and hatched areas, extra outlines, routes that can cross the date line, markers to press, a picture under the areas |
+| `map.ts` | Coloured and hatched areas, extra outlines, routes that can cross the date line, markers to press, drawings of the map's own under the areas (`setUnder`) and over everything (`setOver`). For maps of small round spots, `setAllowance` lets a press beside one count |
 | `shapes.ts` | Loads outlines, and can join several places into one, such as the EU |
 | `colour.ts` | A scale with a neutral middle, a one-way scale, and eight hues for categories |
 | `legend.ts`, `slider.ts` | A colour bar, a colour key, and a slider with fixed steps |
 | `words.ts` | English and Italian words and numbers. Use `escapeHtml` on any text from data |
+| `page.ts` | The page around the map. `onPress` lets a map decide what a press does, for choosing several places |
 | `link.ts` | Keeps the view, the chosen place and the map's settings in the address |
 
 A change in `shared/` affects every map, so it gets its own pull request.

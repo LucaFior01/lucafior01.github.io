@@ -25,6 +25,8 @@ export interface PageOptions {
   render: (page: Page) => void;
   /** The map's own settings for the link, as short names and values. */
   settings?: () => Record<string, string>;
+  /** A press on the map: a shape, or null beside them all. Left out: it chooses the shape, or lets go of it when pressed again. */
+  onPress?: (id: string | null) => void;
   /** A press on a marker. */
   onMarker?: (id: string) => void;
   /** The figures on screen, for the download button. Left out: no button. */
@@ -131,7 +133,10 @@ export class Page {
           this.hovered = id;
           this.changed();
         },
-        onSelect: (id) => this.choose(id === this.chosen ? null : id),
+        onSelect: (id) => {
+          if (this.options.onPress !== undefined) this.options.onPress(id);
+          else this.choose(id === this.chosen ? null : id);
+        },
         onMarker: (id) => this.options.onMarker?.(id),
         onView: (view) => {
           this.link.view = this.map.atHome() ? null : view;

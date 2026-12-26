@@ -21,6 +21,7 @@ import {
   zoomAround,
 } from "./projection";
 import type { Shape } from "./shapes";
+import { spotAt, type Spot } from "./spots";
 
 /** How a shape is filled. A shape without a fill has no data, and is hatched in grey. */
 export interface Fill {
@@ -99,6 +100,8 @@ export class MapCanvas {
   private routes: readonly Route[] = [];
   private markers: readonly Marker[] = [];
   private under: ((context: CanvasRenderingContext2D, projection: GeoProjection, frame: Frame) => void) | null = null;
+  private over: ((context: CanvasRenderingContext2D, projection: GeoProjection, frame: Frame) => void) | null = null;
+  private allowance = 0;
   private readonly boxes = new WeakMap<Shape, Box>();
   private size: number | null = null; // of a typical shape, in radians
   private lineOutlines: Path2D[] | null = null;
@@ -199,6 +202,22 @@ export class MapCanvas {
   setUnder(draw: ((context: CanvasRenderingContext2D, projection: GeoProjection, frame: Frame) => void) | null): void {
     this.under = draw;
     this.redraw();
+  }
+
+  /** Something of the map's own, drawn last, over everything: names. */
+  setOver(draw: ((context: CanvasRenderingContext2D, projection: GeoProjection, frame: Frame) => void) | null): void {
+    this.over = draw;
+    this.redraw();
+  }
+
+  /**
+   * For maps whose shapes are round spots: how many pixels beside one still
+   * press it. 0, the usual, asks for a press inside the outline. Above 0 every
+   * shape is taken for a circle around the middle of its box, so don't use it
+   * for real outlines, nor for spots across the date line.
+   */
+  setAllowance(pixels: number): void {
+    this.allowance = pixels;
   }
 
   setPalette(palette: Palette): void {
@@ -359,6 +378,7 @@ export class MapCanvas {
   }
 
   private shapeAt(point: Point): string | null {
+    if (this.allowance > 0) return spotAt(point, this.spots(), this.allowance);
     const place = placeAt(this.view, this.frame, point);
     if (place === null) return null;
     const here: Box = [place, place];
@@ -373,6 +393,17 @@ export class MapCanvas {
       if (outline !== undefined && this.context.isPointInPath(outline, x, y)) found = shape.id;
     }
     return found;
+  }
+
+  /** The spots that can be seen, each as a circle around the middle of its box. */
+  private spots(): Spot[] {
+    const projection = adaptiveProjection(this.view, this.frame);
+    return this.shapes.flatMap((shape) => {
+      const [[west, south], [east, north]] = this.boxOf(shape);
+      const middle = this.drawnAt(projection, [(west + east) / 2, (south + north) / 2]);
+      const top = projection([(west + east) / 2, north]);
+      return middle === null || top === null ? [] : [{ id: shape.id, middle, radius: Math.hypot(top[0] - middle[0], top[1] - middle[1]) }];
+    });
   }
 
   private markerAt([x, y]: Point): Marker | null {
@@ -598,6 +629,11 @@ export class MapCanvas {
     }
     this.drawRoutes(path);
     this.drawMarkers(curved, palette);
+    if (this.over !== null) {
+      context.save();
+      this.over(context, curved, frame);
+      context.restore();
+    }
     context.strokeStyle = palette.highlight;
     if (this.crosshair) {
       const [x, y] = [frame.width / 2, frame.height / 2];
