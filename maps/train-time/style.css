@@ -1,0 +1,9 @@
+/* Only what this map adds to the shared look. */
+.train-greys { margin-top: 10px; }
+.train-greys:empty { display: none; }
+.train-far { background: repeating-linear-gradient(135deg, var(--map-nodata) 0 3px, var(--map-nodata-line) 3px 5px); }
+.train-time { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 6px 0 8px; font-size: 13px; color: var(--muted); }
+.train-time strong { font-size: 26px; font-weight: 680; letter-spacing: -0.02em; color: var(--ink); }
+.train-start { margin-top: 12px; }
+.card-text { margin: 8px 0; font-size: 13px; text-wrap: pretty; }
+.train-from { margin-bottom: 8px; }
