@@ -357,6 +357,18 @@ body { margin: 0; background: #f4f0e8; }
 }
 
 /* The map alone, for its square on the front page. */
+.app[data-picture] {
+  /* One background for every square: --tile in home/style.css. */
+  --bg: #dfe6e8;
+  --map-sea: #dfe6e8;
+  --map-graticule: transparent;
+}
+.app[data-picture][data-theme="dark"] {
+  --bg: #18212c;
+  --map-sea: #18212c;
+  --map-nodata: #2b333e;
+  --map-nodata-line: #3a4350;
+}
 .app[data-picture] > :not(.map) { display: none; }
 .app[data-picture] .map { position: absolute; inset: 0; height: auto; margin: 0; }
 
