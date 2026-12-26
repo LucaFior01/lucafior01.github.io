@@ -26,6 +26,18 @@ export const STORIES: readonly Story[] = [
     mode: "biggest",
   },
   {
+    // Sources in README.md. The link to IBM is an inference and the text must say so.
+    id: "rome",
+    label: { en: "When Rome exported computers", it: "Quando Roma esportava computer" },
+    text: {
+      en: "In 1995 computers were the province's biggest export: 460 million euros, 19% of Italy's. By 2001 they were down to 37 million. IBM had a computer factory at Santa Palomba, south of the city. According to its unions, in early 1999 it announced it would move production to Ireland. That this explains the fall is my inference: trade figures name no companies.",
+      it: "Nel 1995 i computer erano il primo prodotto esportato dalla provincia: 460 milioni di euro, il 19% del totale italiano. Nel 2001 erano scesi a 37 milioni. L'IBM aveva una fabbrica di computer a Santa Palomba, a sud della città. Secondo i sindacati, all'inizio del 1999 annunciò il trasferimento della produzione in Irlanda. Che il calo dipenda da questo è una mia deduzione: i dati non nominano le imprese.",
+    },
+    province: "058",
+    year: 1995,
+    mode: "biggest",
+  },
+  {
     id: "prato",
     label: { en: "Prato: fabric to clothes", it: "Prato: dai tessuti ai vestiti" },
     text: {
