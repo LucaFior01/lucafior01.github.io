@@ -31,7 +31,9 @@ npm run build    # the finished site, in dist/
 2. Put the Python that prepares the data in `maps/<name>/pipeline/`, with its own `pyproject.toml` (uv, ruff, mypy, pytest). `scripts/check-pipelines.sh` finds and checks it.
 3. Keep raw downloads in `maps/<name>/raw/`, which git ignores. Commit only what the page loads, under 3 MB compressed.
 4. Write `maps/<name>/README.md`: the question, the sources and licences, the method, and what the map cannot say.
-5. Take the front page pictures with `npm run pictures -- <name>`. The script needs Playwright. The map's square appears once both pictures exist.
+5. Take the front page pictures with `npm run pictures -- <name>`. The script needs Playwright. The map's square appears once both pictures exist. Give it the view as a setting, so that the squares match, and keep the lower sixth free of anything important, because the title goes there:
+   - a map of Italy: `"v=12.6,40.7,23.5"`, all of Italy with space around it;
+   - a map of the world: `"v=68,27,2.7"`, Eurasia filling the square.
 
 `home/catalogue.ts` lists the maps in the order they appear.
 
