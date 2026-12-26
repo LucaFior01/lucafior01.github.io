@@ -1,15 +1,16 @@
 {
-  "name": "map-portfolio",
+  "name": "portfolio",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
+    "dev": "vite --config website/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config website/vite.config.ts",
+    "build:all": "website/scripts/build.sh",
+    "build:example": "vite build --config website/vite.config.ts --mode example --outDir dist-example",
+    "preview": "vite preview --config website/vite.config.ts",
+    "test": "vitest run --config website/vite.config.ts",
     "typecheck": "tsc --noEmit",
-    "pictures": "node scripts/pictures.mjs",
-    "build:example": "vite build --mode example --outDir dist-example"
+    "pictures": "node website/scripts/pictures.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.2",

@@ -25,8 +25,11 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            */site/package-lock.json
       - run: npm ci
-      - run: npm test && npm run build
+      - run: npm test && npm run build:all
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
