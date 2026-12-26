@@ -20,7 +20,7 @@ from straits.trade import fit_sea_shares, landmasses, read_baci, read_sea_shares
 
 MAP = Path(__file__).parents[2]
 RAW, DATA = MAP / "raw", MAP / "data"
-WORLD = MAP.parents[1] / "boundaries" / "world.topo.json"
+WORLD = MAP.parent / "website" / "boundaries" / "world.topo.json"
 YEAR = "2019"  # of the port figures
 # The log-odds of going by sea fall by this much between neighbours on the same land, and less with distance.
 LAND_PULL, LAND_KM = 4.0, 1500.0

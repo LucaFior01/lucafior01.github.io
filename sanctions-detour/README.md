@@ -14,7 +14,7 @@ It describes trade. A rise in a country's trade doesn't prove that anyone broke 
 | EU exports by month, 2019 to October 2026 | [Eurostat, DS-045409](https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table), downloaded on 25 December 2026 | Reuse with credit |
 | Did the goods arrive? | UN Comtrade. Only ratios worked out from it are here | Derived figures, with credit |
 | The goods | [Common High Priority List](https://www.gov.uk/government/publications/russia-sanctions-common-high-priority-items-list/russia-sanctions-common-high-priority-items-list), UK government | Open Government Licence 3.0 |
-| Outlines | Natural Earth, in `boundaries/` | Public domain |
+| Outlines | Natural Earth, in `website/boundaries/` | Public domain |
 
 ## Method
 
@@ -63,7 +63,7 @@ BACI doesn't say who reported. `silent.py` finds the countries that are all at z
 You need [uv](https://docs.astral.sh/uv/). Download [BACI HS12](https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS12_V202601.zip) (1.3 GB) into `raw/`, which git ignores. Leave it zipped.
 
 ```
-cd maps/sanctions-detour/pipeline
+cd sanctions-detour/pipeline
 uv run sanctions-detour trade ../raw/BACI_HS12_V202601.zip   # half a minute
 uv run sanctions-detour monthly                              # from Eurostat, a minute
 uv run sanctions-detour arrivals                             # from UN Comtrade, slow on purpose

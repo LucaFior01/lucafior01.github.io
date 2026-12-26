@@ -16,5 +16,6 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["home", "shared", "maps", "example", "vite.config.ts"]
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist", "dist-example", "popmap", "tariffmap"]
 }

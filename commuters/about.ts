@@ -1,14 +1,14 @@
 // The "About" dialog.
 
-import type { Language } from "../../shared/words";
-import { formatNumber, formatShare } from "../../shared/words";
+import type { Language } from "../website/shared/words";
+import { formatNumber, formatShare } from "../website/shared/words";
 import { at, type Data } from "./data";
 
 const MATRIX = "https://www.istat.it/notizia/matrice-di-pendolarismo-per-lavoro/";
 const METHOD = "https://www.istat.it/wp-content/uploads/2025/10/Nota-metodologica-Pendolarismo-per-lavoro-2021_1.pdf";
 const AREAS = "https://www.istat.it/comunicato-stampa/la-nuova-geografia-dei-sistemi-locali-del-lavoro-anno-2021/";
 const LICENCE = "https://creativecommons.org/licenses/by/4.0/";
-const CODE = "https://github.com/LucaFior01/lucafior01.github.io/tree/main/maps/commuters";
+const CODE = "https://github.com/LucaFior01/lucafior01.github.io/tree/main/commuters";
 const link = (url: string, text: string): string => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 
 export function about(lang: Language, data: Data): string {

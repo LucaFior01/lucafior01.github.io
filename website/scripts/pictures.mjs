@@ -13,7 +13,7 @@ const [name, settings = ""] = process.argv.slice(2);
 if (name === undefined) throw new Error("Which map? npm run pictures -- <name>");
 const { chromium } = createRequire(import.meta.url)("playwright");
 
-const server = await createServer({ logLevel: "error" });
+const server = await createServer({ configFile: "website/vite.config.ts", logLevel: "error" });
 await server.listen();
 const address = new URL(`/${name}/?picture&${settings}`, server.resolvedUrls.local[0]).href;
 /** Better no picture than an empty one. */
@@ -30,7 +30,7 @@ for (const [theme, file] of [["light", "preview.jpg"], ["dark", "preview-dark.jp
   if ((await page.locator(".app[data-picture] canvas").count()) === 0) fail("the map did not start");
   if ((await page.locator(".loading").count()) > 0) fail("the map could not load its data");
   await page.waitForTimeout(1500); // colours fade in
-  await page.screenshot({ path: join("maps", name, file), type: "jpeg", quality: 84 });
+  await page.screenshot({ path: join(name, file), type: "jpeg", quality: 84 });
 }
 await browser.close();
 await server.close();

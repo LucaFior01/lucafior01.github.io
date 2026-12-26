@@ -1,6 +1,6 @@
 // Warnings about particular figures, shown in the card.
 
-import type { Words } from "../../shared/words";
+import type { Words } from "../website/shared/words";
 import type { Goods, Trade } from "./trade";
 
 const say = (en: string, it: string): Words => ({ en, it });

@@ -1,6 +1,6 @@
 // Every text of this map, in both languages.
 
-import type { Words } from "../../shared/words";
+import type { Words } from "../website/shared/words";
 
 export const TITLE: Words = { en: "If the straits close", it: "Se gli stretti chiudono" };
 export const INTRO: Words = {

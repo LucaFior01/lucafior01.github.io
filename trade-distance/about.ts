@@ -1,4 +1,4 @@
-import type { Language } from "../../shared/words";
+import type { Language } from "../website/shared/words";
 
 const LINKS = {
   baci: "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
@@ -6,7 +6,7 @@ const LINKS = {
   licence: "https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf",
   survey: "https://www.cepii.fr/PDF_PUB/wp/2013/wp2013-27.pdf",
   earth: "https://www.naturalearthdata.com/",
-  code: "https://github.com/LucaFior01/lucafior01.github.io/tree/main/maps/trade-distance",
+  code: "https://github.com/LucaFior01/lucafior01.github.io/tree/main/trade-distance",
 };
 const a = (key: keyof typeof LINKS, words: string): string => `<a href="${LINKS[key]}" target="_blank" rel="noopener">${words}</a>`;
 

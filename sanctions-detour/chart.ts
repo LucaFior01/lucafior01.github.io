@@ -1,7 +1,7 @@
 // Small charts for the card: values by year, with a dashed line for what is
 // only possible, and values by month.
 
-import { escapeHtml } from "../../shared/words";
+import { escapeHtml } from "../website/shared/words";
 
 const WIDTH = 268;
 const HEIGHT = 74;

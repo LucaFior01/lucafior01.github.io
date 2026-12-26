@@ -1,6 +1,6 @@
 // Ready-made views. The numbers come from the data, so the words can't drift away from the map.
 
-import { formatShare, type Language, type Words } from "../../shared/words";
+import { formatShare, type Language, type Words } from "../website/shared/words";
 import { monthly, yearOf, type Arrivals, type Detour, type Monthly } from "./detour";
 import { money } from "./words";
 

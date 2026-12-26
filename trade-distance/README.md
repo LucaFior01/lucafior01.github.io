@@ -24,7 +24,7 @@ Everything is fitted twice, with all goods and without fuels (chapter 27 of the 
 | --- | --- | --- |
 | Trade by product, 1995 to 2024 | [CEPII, BACI](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37), version 202601, HS92 | Etalab 2.0 |
 | Distances weighted by population | [CEPII, Gravity](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=8), version 202211 | Etalab 2.0 |
-| Outlines | Natural Earth, in `boundaries/` | Public domain |
+| Outlines | Natural Earth, in `website/boundaries/` | Public domain |
 
 Choices made with the data:
 

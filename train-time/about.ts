@@ -1,7 +1,7 @@
 // The "About" dialog.
 
-import type { Language } from "../../shared/words";
-import { escapeHtml, formatNumber } from "../../shared/words";
+import type { Language } from "../website/shared/words";
+import { escapeHtml, formatNumber } from "../website/shared/words";
 import type { Data } from "./data";
 
 const ARCHIVE = "https://www.cciss.it/nap/mmtis/public/en/catalog/Dataset/1077621";
@@ -15,7 +15,7 @@ const ISTAT = "https://www.istat.it/storage/cartografia/confini_amministrativi/g
 const RESIDENTS = "https://esploradati.istat.it/databrowser/";
 const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 const ODBL = "https://opendatacommons.org/licenses/odbl/1-0/";
-const CODE = "https://github.com/LucaFior01/lucafior01.github.io/tree/main/maps/train-time";
+const CODE = "https://github.com/LucaFior01/lucafior01.github.io/tree/main/train-time";
 const link = (url: string, text: string): string => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 
 export function about(lang: Language, data: Data): string {

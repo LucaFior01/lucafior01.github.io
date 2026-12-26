@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CATALOGUE, ELSEWHERE, finished, previewPath, type Theme } from "./catalogue";
+import { CATALOGUE, finished, previewPath, type Theme } from "./catalogue";
 import { tile, tiles } from "./tiles";
 
 function add(root: string, name: string, themes: Theme[]): void {
@@ -28,9 +28,8 @@ describe("the catalogue", () => {
     expect(finished(root).map((map) => map.name)).toEqual(["tariffmap", "straits"]);
   });
 
-  it("has the pictures of the maps that live elsewhere", () => {
-    const shown = new Set(finished(join(import.meta.dirname, "..")).map((map) => map.name));
-    for (const name of ELSEWHERE) expect(shown).toContain(name);
+  it("has a folder with both pictures for every map", () => {
+    expect(finished(join(import.meta.dirname, "..", ".."))).toEqual(CATALOGUE);
   });
 });
 

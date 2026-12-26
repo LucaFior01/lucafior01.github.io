@@ -4,7 +4,7 @@ import type { Economy, EconomyMeta } from "./economy";
 import { formatNumber, formatPercent, industryName } from "./i18n";
 import type { Language } from "./state";
 
-const REPO = "https://github.com/LucaFior01/tariffmap";
+const REPO = "https://github.com/LucaFior01/lucafior01.github.io/tree/main/tariffmap";
 const LINKS = {
   tradeprod: "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=5",
   elasticities: "https://www.cepii.fr/PDF_PUB/wp/2019/wp2019-17.pdf",

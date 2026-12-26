@@ -1,14 +1,14 @@
 // Who trades more than expected: one country at a time, every partner coloured
 // by actual trade over the trade that size and distance predict.
 
-import worldUrl from "../../boundaries/world.topo.json?url";
-import { twoSided, type Theme } from "../../shared/colour";
-import { barLegend, keyLegend } from "../../shared/legend";
-import type { Fill } from "../../shared/map";
-import { Page, start } from "../../shared/page";
-import { joined, loadTopology, shapesOf } from "../../shared/shapes";
-import { Slider } from "../../shared/slider";
-import { escapeHtml, type Language, type Words } from "../../shared/words";
+import worldUrl from "../website/boundaries/world.topo.json?url";
+import { twoSided, type Theme } from "../website/shared/colour";
+import { barLegend, keyLegend } from "../website/shared/legend";
+import type { Fill } from "../website/shared/map";
+import { Page, start } from "../website/shared/page";
+import { joined, loadTopology, shapesOf } from "../website/shared/shapes";
+import { Slider } from "../website/shared/slider";
+import { escapeHtml, type Language, type Words } from "../website/shared/words";
 import { about } from "./about";
 import { chart } from "./chart";
 import modelUrl from "./data/model.json?url";

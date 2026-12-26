@@ -54,7 +54,7 @@ The last two were done once, by hand, and are not part of the tests. The one wit
 You need [uv](https://docs.astral.sh/uv/). Download BACI [HS07](https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS07_V202601.zip) (1.7 GB) and [HS12](https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS12_V202601.zip) (1.3 GB) into `raw/`, which git ignores. Leave them zipped.
 
 ```
-cd maps/single-supplier/pipeline
+cd single-supplier/pipeline
 uv run single-supplier ../raw
 uv run pytest
 ```

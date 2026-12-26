@@ -1,6 +1,6 @@
 // Five starting points. Figures in the texts come from the data, so they cannot go stale.
 
-import type { Language, Words } from "../../shared/words";
+import type { Language, Words } from "../website/shared/words";
 import type { Goods } from "./trade";
 
 export interface Story {

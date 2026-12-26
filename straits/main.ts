@@ -1,12 +1,12 @@
 // The page: which passages are closed, what that does to each country, and the routes of the chosen one.
 
-import worldUrl from "../../boundaries/world.topo.json?url";
-import { hue, twoSided, type Scale, type Theme } from "../../shared/colour";
-import { barLegend, keyLegend } from "../../shared/legend";
-import type { Fill, Route } from "../../shared/map";
-import { Page, start } from "../../shared/page";
-import { loadTopology, shapesOf } from "../../shared/shapes";
-import { formatNumber, formatShare, type Language } from "../../shared/words";
+import worldUrl from "../website/boundaries/world.topo.json?url";
+import { hue, twoSided, type Scale, type Theme } from "../website/shared/colour";
+import { barLegend, keyLegend } from "../website/shared/legend";
+import type { Fill, Route } from "../website/shared/map";
+import { Page, start } from "../website/shared/page";
+import { loadTopology, shapesOf } from "../website/shared/shapes";
+import { formatNumber, formatShare, type Language } from "../website/shared/words";
 import { about } from "./about";
 import lanesUrl from "./data/lanes.json?url";
 import tradeUrl from "./data/trade.json?url";

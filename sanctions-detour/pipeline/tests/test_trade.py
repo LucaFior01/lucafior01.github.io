@@ -79,7 +79,7 @@ def published() -> dict[str, Any]:
 
 
 def test_published_places_have_a_shape(published: dict[str, Any]) -> None:
-    shapes = read_shapes(MAP.parents[1] / "boundaries" / "world.topo.json")
+    shapes = read_shapes(MAP.parent / "website" / "boundaries" / "world.topo.json")
     for kind in ("bought", "sold", "from", "other"):
         assert set(published[kind]) <= shapes
     assert not set(published["bought"]) & set(SANCTIONING)

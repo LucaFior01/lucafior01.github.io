@@ -1,4 +1,4 @@
-"""From BACI's countries to the shapes in boundaries/world.topo.json.
+"""From BACI's countries to the shapes in website/boundaries/world.topo.json.
 
 BACI's country file gives each number an ISO code, and the shapes use the same
 codes. Only the exceptions are listed here.

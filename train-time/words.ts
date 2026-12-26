@@ -1,6 +1,6 @@
 // Every text of the map, in both languages.
 
-import type { Language, Words } from "../../shared/words";
+import type { Language, Words } from "../website/shared/words";
 
 export const TITLE: Words = { en: "Italy by train time", it: "L'Italia in ore di treno" };
 export const INTRO: Words = {

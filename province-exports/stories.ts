@@ -1,7 +1,7 @@
 // Places worth a look. The figures are those of data/exports.json, which names no companies.
 // Where a text names one, its source is in README.md and the text says the link is an inference.
 
-import type { Words } from "../../shared/words";
+import type { Words } from "../website/shared/words";
 import type { Mode } from "./main";
 
 export interface Story {

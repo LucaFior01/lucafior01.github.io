@@ -1,4 +1,4 @@
-import { formatShare, type Language } from "../../shared/words";
+import { formatShare, type Language } from "../website/shared/words";
 import { arrived, type Facts } from "./stories";
 
 const BACI = '<a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">BACI</a>';

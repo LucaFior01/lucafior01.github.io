@@ -1,6 +1,6 @@
 # Boundaries
 
-TopoJSON files with one object, `units`. Every place has a `code` and its names. Copied from [popmap](https://github.com/LucaFior01/popmap), where the scripts that made them are.
+TopoJSON files with one object, `units`. Every place has a `code` and its names. Copied from [popmap](../../popmap), where the scripts that made them are.
 
 | File | Places | Codes | Source |
 | --- | --- | --- | --- |

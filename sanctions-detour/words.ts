@@ -1,6 +1,6 @@
 // What the page says, in English and Italian.
 
-import { formatNumber, type Language, type Words } from "../../shared/words";
+import { formatNumber, type Language, type Words } from "../website/shared/words";
 
 export const UI = {
   title: { en: "The detour around sanctions", it: "La strada che aggira le sanzioni" },

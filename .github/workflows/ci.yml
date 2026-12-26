@@ -26,4 +26,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: scripts/check-pipelines.sh
+      - run: website/scripts/check-pipelines.sh
+
+  # Popmap and tariffmap came with a site and a Python project of their own.
+  own-site:
+    strategy:
+      fail-fast: false
+      matrix:
+        map: [popmap, tariffmap]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # Popmap's export test also needs Node, for mapshaper.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: ${{ matrix.map }}/site/package-lock.json
+      - run: npm ci && npm test && npm run build
+        working-directory: ${{ matrix.map }}/site
+      - run: uv sync --locked && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest
+        working-directory: ${{ matrix.map }}

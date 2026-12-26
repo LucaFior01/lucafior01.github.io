@@ -1,6 +1,6 @@
 // Places worth a look. The figures come from the 2021 matrix.
 
-import type { Words } from "../../shared/words";
+import type { Words } from "../website/shared/words";
 
 export interface Story {
   id: string;

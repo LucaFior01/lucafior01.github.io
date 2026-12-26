@@ -1,14 +1,14 @@
 // The page: goods, year and story controls around the shared map.
 
-import worldUrl from "../../boundaries/world.topo.json?url";
-import { hue, oneSided, type Theme } from "../../shared/colour";
-import { keyLegend } from "../../shared/legend";
-import type { Fill, Route } from "../../shared/map";
-import { Page, start } from "../../shared/page";
-import type { Point } from "../../shared/projection";
-import { loadTopology, shapesOf } from "../../shared/shapes";
-import { Slider } from "../../shared/slider";
-import { escapeHtml, formatNumber, formatShare, type Language, type Words } from "../../shared/words";
+import worldUrl from "../website/boundaries/world.topo.json?url";
+import { hue, oneSided, type Theme } from "../website/shared/colour";
+import { keyLegend } from "../website/shared/legend";
+import type { Fill, Route } from "../website/shared/map";
+import { Page, start } from "../website/shared/page";
+import type { Point } from "../website/shared/projection";
+import { loadTopology, shapesOf } from "../website/shared/shapes";
+import { Slider } from "../website/shared/slider";
+import { escapeHtml, formatNumber, formatShare, type Language, type Words } from "../website/shared/words";
 import { about } from "./about";
 import { chart } from "./chart";
 import arrivalsUrl from "./data/arrivals.json?url";

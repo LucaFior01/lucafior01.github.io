@@ -1,6 +1,6 @@
 // The "About" dialog.
 
-import { formatNumber, formatShare, type Language } from "../../shared/words";
+import { formatNumber, formatShare, type Language } from "../website/shared/words";
 import comparison from "./data/comparison.json";
 import { KNOTS } from "./model";
 import { PASSAGES } from "./words";

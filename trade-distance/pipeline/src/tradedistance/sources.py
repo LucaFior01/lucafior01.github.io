@@ -15,7 +15,7 @@ BACI_URL = f"{BASE}/baci/data/BACI_HS92_V{BACI_VERSION}.zip"
 GRAVITY_VERSION = "202211"
 GRAVITY_URL = f"{BASE}/gravity/data/Gravity_csv_V{GRAVITY_VERSION}.zip"
 
-ROOT = Path(__file__).resolve().parents[3]  # maps/trade-distance
+ROOT = Path(__file__).resolve().parents[3]  # trade-distance
 RAW = ROOT / "raw"
 DATA = ROOT / "data"
 CODES = Path(__file__).with_name("baci_codes.csv")

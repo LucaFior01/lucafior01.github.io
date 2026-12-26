@@ -1,4 +1,4 @@
-import type { Language } from "../../shared/words";
+import type { Language } from "../website/shared/words";
 
 const BACI = '<a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">BACI</a>';
 const GEODEP = '<a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=41">GeoDep</a>';

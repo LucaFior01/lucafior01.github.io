@@ -1,6 +1,6 @@
 // Actual and expected trade over the years, as a small line chart.
 
-import { escapeHtml } from "../../shared/words";
+import { escapeHtml } from "../website/shared/words";
 import type { Flow } from "./trade";
 
 const WIDTH = 268;

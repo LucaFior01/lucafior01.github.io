@@ -2,14 +2,14 @@
 // chosen start, or moved to where that time would put it.
 
 import { geoPath, type GeoProjection } from "d3-geo";
-import { oneSided, type Scale, type Theme } from "../../shared/colour";
-import { barLegend } from "../../shared/legend";
-import type { Fill } from "../../shared/map";
-import { Page, start as open } from "../../shared/page";
-import type { Box, Frame, Point } from "../../shared/projection";
-import { MAX_PIXELS_PER_RADIAN } from "../../shared/projection";
-import { joined, loadTopology, shapesOf, type Shape } from "../../shared/shapes";
-import { escapeHtml, formatNumber } from "../../shared/words";
+import { oneSided, type Scale, type Theme } from "../website/shared/colour";
+import { barLegend } from "../website/shared/legend";
+import type { Fill } from "../website/shared/map";
+import { Page, start as open } from "../website/shared/page";
+import type { Box, Frame, Point } from "../website/shared/projection";
+import { MAX_PIXELS_PER_RADIAN } from "../website/shared/projection";
+import { joined, loadTopology, shapesOf, type Shape } from "../website/shared/shapes";
+import { escapeHtml, formatNumber } from "../website/shared/words";
 import townsUrl from "../commuters/data/towns.topo.json?url";
 import { about } from "./about";
 import { at, duration, journeysFrom, kilometres, type Data, type Journey } from "./data";

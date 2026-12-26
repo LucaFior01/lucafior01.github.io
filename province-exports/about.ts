@@ -1,11 +1,11 @@
 // The "About" dialog.
 
-import type { Language } from "../../shared/words";
+import type { Language } from "../website/shared/words";
 
 const DATA = "https://esploradati.istat.it/coeweb/databrowser/";
 const DISTRICTS = "https://www.istat.it/comunicato-stampa/i-distretti-industriali-anno-2011/";
 const LICENCE = "https://creativecommons.org/licenses/by/4.0/";
-const CODE = "https://github.com/LucaFior01/lucafior01.github.io/tree/main/maps/province-exports";
+const CODE = "https://github.com/LucaFior01/lucafior01.github.io/tree/main/province-exports";
 const link = (url: string, text: string): string => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 
 export function about(lang: Language): string {

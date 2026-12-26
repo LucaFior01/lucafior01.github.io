@@ -7,7 +7,7 @@ from pathlib import Path
 from sanctions_detour import arrivals, monthly, trade
 
 MAP = Path(__file__).parents[3]
-BOUNDARIES = MAP.parents[1] / "boundaries" / "world.topo.json"
+BOUNDARIES = MAP.parent / "website" / "boundaries" / "world.topo.json"
 
 
 def main() -> None:

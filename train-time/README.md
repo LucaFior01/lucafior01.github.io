@@ -27,13 +27,13 @@ The two files that end in December 2026 are read on an earlier Wednesday. None o
 You need [uv](https://docs.astral.sh/uv/) and Node. Download ISTAT's file by hand into `raw/`: its site often refuses scripts. The script downloads the rest. The timetables are replaced by newer ones every week, so a later run will differ a little.
 
 ```
-cd maps/train-time/pipeline
+cd train-time/pipeline
 uv sync
 uv run python -m traintime.export   # data/, about two minutes on four cores
 uv run pytest
 ```
 
-The town outlines are those of the commuters map, `maps/commuters/data/towns.topo.json`.
+The town outlines are those of the commuters map, `commuters/data/towns.topo.json`.
 
 ## Method
 

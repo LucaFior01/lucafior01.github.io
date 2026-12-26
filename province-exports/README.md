@@ -18,7 +18,7 @@ All from ISTAT, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/
 You need [uv](https://docs.astral.sh/uv/) and Node.
 
 ```
-cd maps/province-exports/pipeline
+cd province-exports/pipeline
 uv sync
 uv run python -m province_exports.download   # into raw/; the server is slow and often drops a connection, so the script asks again
 uv run python -m province_exports.export     # data/exports.json and the outlines

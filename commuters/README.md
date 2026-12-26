@@ -19,7 +19,7 @@ ISTAT's main site often refuses scripts, hence the two manual downloads.
 You need [uv](https://docs.astral.sh/uv/) and Node.
 
 ```
-cd maps/commuters/pipeline
+cd commuters/pipeline
 uv sync
 uv run python -m commuters.outlines   # data/towns.topo.json, also read by Italy by train time
 uv run python -m commuters.export     # data/towns.json, about four minutes on four cores

@@ -1,6 +1,6 @@
 // A small line of one share over the years, for the card.
 
-import { formatShare, type Language } from "../../shared/words";
+import { formatShare, type Language } from "../website/shared/words";
 
 export interface Point {
   year: number;

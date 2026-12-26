@@ -1,6 +1,6 @@
 // Every text of the map, in both languages.
 
-import type { Language, Words } from "../../shared/words";
+import type { Language, Words } from "../website/shared/words";
 import type { Family } from "./data";
 
 export const TITLE: Words = { en: "What each province exports", it: "Che cosa esporta ogni provincia" };

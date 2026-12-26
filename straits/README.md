@@ -63,7 +63,7 @@ The largest gaps for single countries: Oman needs Hormuz for 5% here and 66% the
 | Places of the ports | World Port Index, US National Geospatial-Intelligence Agency, from [tayljordan/ports](https://github.com/tayljordan/ports) | Public domain (the copy: MIT) |
 | Ports of countries the above leaves out, distances | [CERDI-seadistance](https://zenodo.org/records/240493) | CC BY 4.0 |
 | Sea lanes | Oak Ridge National Laboratory (2000), extended by Eurostat and by the author of [searoute](https://pypi.org/project/searoute/) | None stated for the lines. The package's code: Apache 2.0 |
-| Outlines | Natural Earth, see `boundaries/` | Public domain |
+| Outlines | Natural Earth, see `website/boundaries/` | Public domain |
 
 ## Make the data again
 

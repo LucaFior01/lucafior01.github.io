@@ -1,13 +1,13 @@
 // The page: product, year and "switch off" controls around the shared map.
 
-import worldUrl from "../../boundaries/world.topo.json?url";
-import { hue, oneSided, type Theme } from "../../shared/colour";
-import { barLegend, keyLegend, type KeyEntry } from "../../shared/legend";
-import type { Fill } from "../../shared/map";
-import { Page, start } from "../../shared/page";
-import { joined, loadTopology, shapesOf } from "../../shared/shapes";
-import { Slider } from "../../shared/slider";
-import { escapeHtml, formatShare, type Language, type Words } from "../../shared/words";
+import worldUrl from "../website/boundaries/world.topo.json?url";
+import { hue, oneSided, type Theme } from "../website/shared/colour";
+import { barLegend, keyLegend, type KeyEntry } from "../website/shared/legend";
+import type { Fill } from "../website/shared/map";
+import { Page, start } from "../website/shared/page";
+import { joined, loadTopology, shapesOf } from "../website/shared/shapes";
+import { Slider } from "../website/shared/slider";
+import { escapeHtml, formatShare, type Language, type Words } from "../website/shared/words";
 import { about } from "./about";
 import flowsUrl from "./data/flows.json?url";
 import { ELSEWHERE, EU, MEMBERS, Market, isPartOf, isSilent, type Data } from "./market";

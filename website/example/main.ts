@@ -1,5 +1,5 @@
 // A small map that uses every shared part, with invented figures. Copy it to
-// start a new one. It runs with `npm run dev` at /example/ and is never published.
+// start a new one. It runs with `npm run dev` at /website/example/ and is never published.
 
 import worldUrl from "../boundaries/world.topo.json?url";
 import { hue, twoSided } from "../shared/colour";

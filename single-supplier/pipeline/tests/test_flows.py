@@ -77,7 +77,7 @@ def published() -> dict[str, Any]:
 
 
 def test_published_countries_have_a_shape(published: dict[str, Any]) -> None:
-    shapes = read_shapes(MAP.parents[1] / "boundaries" / "world.topo.json")
+    shapes = read_shapes(MAP.parent / "website" / "boundaries" / "world.topo.json")
     assert set(published["countries"]) - shapes == {"OTH"}
     assert "TWN" in published["countries"]
 

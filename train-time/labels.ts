@@ -1,6 +1,6 @@
 // Where names go on the map, so that they don't cover each other.
 
-import type { Frame, Point } from "../../shared/projection";
+import type { Frame, Point } from "../website/shared/projection";
 
 const HEIGHT = 16; // of a name, in pixels
 

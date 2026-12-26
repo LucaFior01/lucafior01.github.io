@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Topology } from "topojson-specification";
 import { describe, expect, it } from "vitest";
-import { shapesOf } from "../../shared/shapes";
+import { shapesOf } from "../website/shared/shapes";
 import { about } from "./about";
 import { areaOf, arrivals, at, centresIn, destinations, hasMoved, type Data } from "./data";
 import { STORIES } from "./stories";

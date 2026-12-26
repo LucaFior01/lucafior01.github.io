@@ -7,7 +7,7 @@ from pathlib import Path
 from single_supplier.flows import EDITIONS, VERSION, build
 
 MAP = Path(__file__).parents[3]
-BOUNDARIES = MAP.parents[1] / "boundaries" / "world.topo.json"
+BOUNDARIES = MAP.parent / "website" / "boundaries" / "world.topo.json"
 
 
 def main() -> None:

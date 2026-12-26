@@ -62,11 +62,11 @@ Any view can be embedded: copy the address bar (years, measure, map type and vie
 
 ### Publishing
 
-Three GitHub Actions workflows in `.github/workflows/`:
+The GitHub Actions workflows are in `.github/workflows/` at the top of the repository:
 
-- `ci.yml`: lint, type checks and tests on every push.
-- `pages.yml`: builds the site from the committed `site/data/` and publishes it on GitHub Pages on every push to `main`. One-time setup: Settings → Pages → Source: GitHub Actions.
-- `pipeline.yml`: monthly, runs the pipeline for every map. If ISTAT, Eurostat, the UN, GISCO or Natural Earth published a new or revised population or boundary file, it opens a pull request with the new data. One-time setup: Settings → Actions → General → allow GitHub Actions to create pull requests.
+- `ci.yml`: lint, type checks and tests on every pull request.
+- `pages.yml`: builds the site from the committed `site/data/` and publishes it with the other maps on every push to `main`.
+- `popmap-data.yml`: monthly, runs the pipeline for every map. If ISTAT, Eurostat, the UN, GISCO or Natural Earth published a new or revised population or boundary file, it opens a pull request with the new data. One-time setup: Settings → Actions → General → allow GitHub Actions to create pull requests.
 
 ## Data sources and licences
 

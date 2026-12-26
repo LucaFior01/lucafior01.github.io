@@ -67,7 +67,8 @@ def test_a_value_survives_the_encoding() -> None:
 
 
 def test_every_shape_in_the_table_of_codes_is_on_the_map() -> None:
-    world = json.loads((CODES.parents[5] / "boundaries" / "world.topo.json").read_text())
+    outlines = CODES.parents[4] / "website" / "boundaries" / "world.topo.json"
+    world = json.loads(outlines.read_text())
     shapes = {unit["properties"]["code"] for unit in world["objects"]["units"]["geometries"]}
     with CODES.open(encoding="utf-8") as file:
         rows = list(csv.DictReader(file))

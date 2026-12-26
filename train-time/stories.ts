@@ -1,7 +1,7 @@
 // Places worth a look. The times are those of data/, and a test compares them.
 
-import type { Box } from "../../shared/projection";
-import type { Words } from "../../shared/words";
+import type { Box } from "../website/shared/projection";
+import type { Words } from "../website/shared/words";
 
 export interface Story {
   id: string;

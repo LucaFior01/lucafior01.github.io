@@ -3,7 +3,7 @@
 
 import { geoCircle, geoDistance, geoInterpolate } from "d3-geo";
 import type { Feature, Polygon } from "geojson";
-import type { Box, Point } from "../../shared/projection";
+import type { Box, Point } from "../website/shared/projection";
 
 /** An hour is drawn as a hundred kilometres. */
 export const KM_PER_HOUR = 100;

@@ -1,6 +1,6 @@
 // A small line of one product's share of a province's exports, 1995 to 2025.
 
-import { formatShare, type Language } from "../../shared/words";
+import { formatShare, type Language } from "../website/shared/words";
 
 const WIDTH = 264;
 const HEIGHT = 84;

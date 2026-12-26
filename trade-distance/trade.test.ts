@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import type { Topology } from "topojson-specification";
 import { describe, expect, it } from "vitest";
-import { shapesOf } from "../../shared/shapes";
-import type { Language } from "../../shared/words";
+import { shapesOf } from "../website/shared/shapes";
+import type { Language } from "../website/shared/words";
 import { linePath } from "./chart";
 import { formatMoney, formatRatio } from "./format";
 import { notesFor } from "./notes";
@@ -47,7 +47,7 @@ describe("the published data", () => {
   });
 
   it("has a shape for every country", () => {
-    const world = JSON.parse(read("../../boundaries/world.topo.json").toString()) as Topology;
+    const world = JSON.parse(read("../website/boundaries/world.topo.json").toString()) as Topology;
     const shapes = new Set(shapesOf(world).map(({ id }) => id));
     expect(trade.countries.filter((code) => !shapes.has(code))).toEqual([]);
   });

@@ -1,7 +1,7 @@
 // What the map says, in English and Italian. The numbers in the stories come
 // from the data, so the words cannot drift away from the map.
 
-import { formatNumber, formatShare, type Language, type Words } from "../../shared/words";
+import { formatNumber, formatShare, type Language, type Words } from "../website/shared/words";
 import { EU, type Market } from "./market";
 
 export interface Product {

@@ -1,13 +1,13 @@
 // What each province exports: provinces coloured by their biggest export, by
 // what sets them apart from Italy, or by their share of one product.
 
-import { hue, oneSided, type Theme } from "../../shared/colour";
-import { barLegend, keyLegend } from "../../shared/legend";
-import type { Fill, Lines } from "../../shared/map";
-import { Page, start } from "../../shared/page";
-import { loadTopology, shapesOf } from "../../shared/shapes";
-import { Slider } from "../../shared/slider";
-import { common, escapeHtml, formatNumber, formatShare, type Language } from "../../shared/words";
+import { hue, oneSided, type Theme } from "../website/shared/colour";
+import { barLegend, keyLegend } from "../website/shared/legend";
+import type { Fill, Lines } from "../website/shared/map";
+import { Page, start } from "../website/shared/page";
+import { loadTopology, shapesOf } from "../website/shared/shapes";
+import { Slider } from "../website/shared/slider";
+import { common, escapeHtml, formatNumber, formatShare, type Language } from "../website/shared/words";
 import { about } from "./about";
 import { apart, at, history, origins, ranked, sum, type Data, type Family, type Line } from "./data";
 import districtsUrl from "./data/districts.topo.json?url";

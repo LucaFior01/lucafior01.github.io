@@ -1,13 +1,13 @@
 // Italy redrawn by commuters: towns coloured by the centre that draws their
 // commuters, with the provinces drawn on top.
 
-import { hue, type Theme } from "../../shared/colour";
-import { keyLegend } from "../../shared/legend";
-import type { Fill, Lines } from "../../shared/map";
-import { Page, start } from "../../shared/page";
-import { joined, loadTopology, shapesOf } from "../../shared/shapes";
-import { Slider } from "../../shared/slider";
-import { escapeHtml, formatNumber, formatShare } from "../../shared/words";
+import { hue, type Theme } from "../website/shared/colour";
+import { keyLegend } from "../website/shared/legend";
+import type { Fill, Lines } from "../website/shared/map";
+import { Page, start } from "../website/shared/page";
+import { joined, loadTopology, shapesOf } from "../website/shared/shapes";
+import { Slider } from "../website/shared/slider";
+import { escapeHtml, formatNumber, formatShare } from "../website/shared/words";
 import { about } from "./about";
 import { areaOf, arrivals, at, centresIn, destinations, hasMoved, provinceOf, type Data, type Step } from "./data";
 import dataUrl from "./data/towns.json?url";

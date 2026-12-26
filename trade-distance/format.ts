@@ -1,6 +1,6 @@
 // How ratios and dollars are written.
 
-import { formatNumber, type Language } from "../../shared/words";
+import { formatNumber, type Language } from "../website/shared/words";
 
 /** Actual trade over expected: "4.1×" above 1.5, "85%" below. */
 export function formatRatio(lang: Language, ratio: number): string {

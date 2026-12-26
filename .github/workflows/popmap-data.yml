@@ -1,13 +1,13 @@
-# Monthly data refresh. Runs the whole pipeline for every
+# Monthly refresh of popmap's data. Runs the whole pipeline for every
 # scope (Italy, Europe, world); if ISTAT, the UN, Eurostat, GISCO or Natural
 # Earth published a new or revised population or boundary file, it opens a
-# pull request with the new site/data/. It never commits to main.
+# pull request with the new popmap/site/data/. It never commits to main.
 #
 # Runners share IP addresses, so ISTAT's rate limit may already be used up:
 # a 429 or a block fails the run with the pipeline's message and changes nothing.
 # One-time setup: Settings > Actions > General > "Allow GitHub Actions to
 # create and approve pull requests".
-name: Data refresh
+name: Refresh popmap's data
 
 on:
   schedule:
@@ -19,12 +19,15 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: data-refresh
+  group: popmap-data-refresh
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: popmap
     timeout-minutes: 90 # the build plus about 20 minutes of cartograms
     steps:
       - uses: actions/checkout@v4
@@ -33,9 +36,9 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-          cache-dependency-path: site/package-lock.json
+          cache-dependency-path: popmap/site/package-lock.json
       - run: npm ci
-        working-directory: site
+        working-directory: popmap/site
       - run: uv sync --locked
       - name: Keep the published data for comparison
         run: cp -r site/data "$RUNNER_TEMP/previous-data"
@@ -66,15 +69,15 @@ jobs:
         if: steps.changes.outputs.release == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
-          branch: data-refresh
-          add-paths: site/data
-          commit-message: Refresh site data from new source files
-          title: Refresh site data from new source files
+          branch: popmap-data-refresh
+          add-paths: popmap/site/data
+          commit-message: Refresh popmap's data from new source files
+          title: Refresh popmap's data from new source files
           body-path: ${{ runner.temp }}/body.md
       - name: Keep the validation report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: validation-reports
-          path: data/interim/*/validation_report.json
+          path: popmap/data/interim/*/validation_report.json
           if-no-files-found: ignore

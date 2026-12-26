@@ -1,4 +1,4 @@
-"""Reads ISTAT's files from maps/commuters/raw/."""
+"""Reads ISTAT's files from commuters/raw/."""
 
 import json
 import subprocess
