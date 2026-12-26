@@ -7,7 +7,7 @@
   --ink: #1b1c1f;
   --muted: #67655f;
   --focus: #2f6fdf;
-  --tile: #dfe6e8; /* the sea in every picture */
+  --tile: #dfe6e8; /* the sea in every picture, see [data-picture] in shared/style.css */
 }
 
 @media (prefers-color-scheme: dark) {
