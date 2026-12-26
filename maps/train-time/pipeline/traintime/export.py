@@ -105,6 +105,7 @@ def write(work: Work) -> None:
         ],
         "station": [index.get(station, -1) for station in place.station.tolist()],
         "away": np.round(place.kilometres, 1).tolist(),
+        "residents": towns.residents(place.codes),
         "provinces": towns.provinces(),
         "withoutData": {
             place.codes[town]: int(place.without_data[town])

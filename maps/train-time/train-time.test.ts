@@ -7,8 +7,9 @@ import type { Point } from "../../shared/projection";
 import { shapesOf } from "../../shared/shapes";
 import { about } from "./about";
 import { at, duration, journeysFrom, kilometres, unpack, type Data, type Journey } from "./data";
+import { beside, type Area } from "./labels";
 import { STORIES } from "./stories";
-import { boxAround, KM_PER_HOUR, ringHours, spot, stretched } from "./stretch";
+import { apart, boxAround, circle, KM_PER_HOUR, ringHours, spot, stretched } from "./stretch";
 import { TEXT, say } from "./words";
 
 const file = (...path: string[]): Buffer => readFileSync(join(import.meta.dirname, ...path));
@@ -44,6 +45,12 @@ describe("the published data", () => {
       expect(existsSync(join(import.meta.dirname, "data", "from", `${province}.bin`))).toBe(true);
       expect(file("data", "from", `${province}.bin`)).toHaveLength(count * data.stations.length * 2);
     }
+  });
+
+  it("knows how many people live in every town", () => {
+    expect(data.residents).toHaveLength(towns.length);
+    expect(Math.min(...data.residents)).toBeGreaterThan(0);
+    expect(data.residents.indexOf(Math.max(...data.residents))).toBe(position.get("058091"));
   });
 
   it("starts each row at its own station", () => {
@@ -85,6 +92,41 @@ describe("stretching by time", () => {
       expect(rings.at(-1)).toBeGreaterThanOrEqual(hours);
     }
     expect(boxAround([rome, milan], 0)).toEqual([[9.2, 41.9], [12.5, 45.5]]);
+  });
+});
+
+describe("circles", () => {
+  it("have an area that stands for the residents, down to a smallest size", () => {
+    const of = (residents: number, closer = 1): number => circle(residents, 2_800_000, 800, closer);
+    expect((of(1_200_000) / of(300_000)) ** 2).toBeCloseTo(4, 6);
+    expect(of(100)).toBe(of(1000));
+    // Zooming in must pull them apart, so they grow less than the map.
+    expect(of(300_000, 4)).toBeGreaterThan(of(300_000));
+    expect(of(300_000, 4)).toBeLessThan(2 * of(300_000));
+  });
+
+  it("never touch, keep the first ones, and all appear once there is room", () => {
+    // A made-up crowd: numbers that jump about, but are the same on every run.
+    const crowd = Array.from({ length: 300 }, (_, k) => ({ x: (k * 7919) % 400, y: (k * 104_729) % 390, radius: 20 / (1 + k / 10) }));
+    const drawn = crowd.filter((_, k) => apart(crowd, 8)[k]);
+    expect(drawn[0]).toBe(crowd[0]);
+    expect(drawn.length).toBeLessThan(crowd.length);
+    drawn.forEach((a, k) => {
+      for (const b of drawn.slice(k + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(Math.max(8, a.radius + b.radius));
+    });
+    expect(apart(crowd.map(({ x, y, radius }) => ({ x: x * 100, y: y * 100, radius })), 8)).not.toContain(false);
+  });
+});
+
+describe("a name beside a place", () => {
+  const frame = { width: 200, height: 100 };
+
+  it("goes right, or left at the edge, and never over another", () => {
+    expect(beside([50, 50], 5, 60, [], frame)).toEqual([55, 50]);
+    expect(beside([180, 50], 5, 60, [], frame)).toEqual([115, 50]);
+    const right: Area = [55, 42, 115, 58];
+    expect(beside([50, 50], 5, 60, [right], frame)).toEqual([20, 37]);
+    expect(beside([50, 50], 5, 60, [[0, 0, 200, 100]], frame)).toBeNull();
   });
 });
 

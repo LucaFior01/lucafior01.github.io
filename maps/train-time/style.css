@@ -7,3 +7,16 @@
 .train-start { margin-top: 12px; }
 .card-text { margin: 8px 0; font-size: 13px; text-wrap: pretty; }
 .train-from { margin-bottom: 8px; }
+.train-circles { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.train-compared { margin: 14px 0 4px; font-size: 12.5px; font-weight: 650; }
+.train-picks { margin: 6px 0 10px; padding: 0; list-style: none; }
+.train-picks li { display: flex; align-items: center; border-top: 1px solid var(--line); }
+.train-picks button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.train-pick { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; text-align: left; font-size: 13px; }
+.train-pick:hover span, .train-pick[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 3px; }
+.train-pick strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.train-drop { padding: 4px 2px 4px 12px; font-size: 16px; color: var(--muted); }
+@media (pointer: coarse) {
+  .train-pick { padding: 11px 0; }
+  .train-drop { padding: 9px 8px 9px 16px; }
+}

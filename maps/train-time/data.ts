@@ -13,6 +13,8 @@ export interface Data {
   station: number[];
   /** Kilometres from the town to that station, 0 when it is the town's own. */
   away: number[];
+  /** People living in each town at the end of 2021. */
+  residents: number[];
   provinces: Record<string, string>;
   /** Towns with a railway whose timetable is missing, with the number of the line. */
   withoutData: Record<string, number>;

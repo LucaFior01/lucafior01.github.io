@@ -21,6 +21,8 @@ class Source:
     url: str
     day: date = DAY
     """Files that end in December 2026 are read on an earlier Wednesday."""
+    accept: str = "*/*"
+    """The format to ask for, where the server offers several."""
 
     @property
     def path(self) -> Path:
@@ -57,10 +59,18 @@ TRAINLINE = Source(
     "https://raw.githubusercontent.com/trainline-eu/stations/master/stations.csv",
 )
 """Coordinates for the stations that only the PDF names."""
+POPULATION = Source(
+    "population",
+    "population.csv",
+    "https://esploradati.istat.it/SDMXWS/rest/data/DF_DCSS_POPRES_SERIES_TV_1/"
+    "A..RESPOP_AV.T.TOTAL.ALL.TOTAL.ALL.ALL",
+    accept="application/vnd.sdmx.data+csv;version=1.0.0",
+)
+"""ISTAT's residents of every town, all years. The answer takes one to three minutes."""
 BOUNDARIES = RAW / "Limiti01012022_g.zip"
 """ISTAT's outlines of 1 January 2022. Downloaded by hand: see the README."""
 
-ALL = [TRENITALIA, ITALO, TRENORD, ARST, *NETEX, EMILIA, TRAINLINE]
+ALL = [TRENITALIA, ITALO, TRENORD, ARST, *NETEX, EMILIA, TRAINLINE, POPULATION]
 
 
 def download() -> None:
@@ -70,7 +80,7 @@ def download() -> None:
         if source.path.exists():
             continue
         print("downloading", source.name)
-        request = urllib.request.Request(source.url, headers={"User-Agent": "Mozilla/5.0"})
+        request = urllib.request.Request(source.url, headers={"User-Agent": "Mozilla/5.0", "Accept": source.accept})
         partial = source.path.with_suffix(".partial")
         with urllib.request.urlopen(request, timeout=300) as answer, partial.open("wb") as file:
             shutil.copyfileobj(answer, file)

@@ -43,6 +43,16 @@ def outlines() -> gpd.GeoDataFrame:
     return towns.sort_values("PRO_COM_T").reset_index(drop=True)
 
 
+def residents(codes: list[str]) -> list[int]:
+    """People living in each town on 31 December 2021, the eve of the outlines' own date."""
+    table = pd.read_csv(sources.POPULATION.path, usecols=["REF_AREA", "TIME_PERIOD", "OBS_VALUE"], dtype=str)
+    year = table[table.TIME_PERIOD == "2021"].set_index("REF_AREA").OBS_VALUE.astype(int)
+    people = year.reindex(codes)
+    if people.isna().any() or people.sum() != year["IT"]:
+        raise ValueError("The towns of the population table are not those of the outlines")
+    return [int(value) for value in people]
+
+
 def provinces() -> dict[int, str]:
     """The name of each province or metropolitan city, by its number."""
     layer = "Limiti01012022_g/ProvCM01012022_g/ProvCM01012022_g_WGS84.shp"
