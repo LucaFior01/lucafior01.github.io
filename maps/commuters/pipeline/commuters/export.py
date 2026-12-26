@@ -1,19 +1,39 @@
-"""Writes what the page loads, data/towns.json, from the areas in raw/fit.npz.
+"""Finds the areas for every step of the slider and writes what the page loads.
 
-uv run python -m commuters.export
+    uv run python -m commuters.export
+
+Takes a few minutes, nearly all of it for the altered runs. Needs data/towns.topo.json,
+which `python -m commuters.outlines` makes.
 """
 
 import json
+import os
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from commuters.areas import Flows, Ints, colours, main_towns, overlap, stay_inside
-from commuters.fit import STEPS
-from commuters.sources import DATA, RAW, Towns, read_flows, read_towns, shared_borders
+from commuters.areas import (
+    Flows,
+    Ints,
+    colours,
+    join,
+    main_towns,
+    near_ties,
+    overlap,
+    small_islands,
+    stay_inside,
+    with_main_town,
+)
+from commuters.sources import DATA, Towns, read_flows, read_towns, shared_borders
 
+# An area joins another when at least this share of its commuters work there.
+STEPS = (0.35, 0.3, 0.25, 0.2, 0.15)
+START = 0.25
+SMALLEST = 5000  # commuters an area needs to stand on its own
+ALTERED_RUNS = 100
+STEADY = 0.8  # below this share of altered runs, a town is not steady
 COLOURS = 7  # hues the page has for areas
-STEADY = 0.8  # below this share of altered runs, a town is marked as uncertain
-PLACES = 5  # places of work named for each town
+PLACES = 5  # places of work, and of origin, named for each town
 
 
 def by_size(flows: Flows, area: Ints) -> Ints:
@@ -37,26 +57,28 @@ def main_group(flows: Flows, area: Ints, group: Ints) -> Ints:
     return table.argmax(axis=1).astype(np.int64)
 
 
-def places_of_work(flows: Flows) -> list[list[int]]:
-    """For each town, up to five other towns most people go to: town, people, town, people..."""
-    away = flows.home != flows.work
-    home, work, people = flows.home[away], flows.work[away], flows.people[away]
-    places: list[list[int]] = [[] for _ in range(flows.towns)]
-    for k in np.lexsort((work, -people, home)):
-        if len(places[home[k]]) < 2 * PLACES:
-            places[home[k]] += [int(work[k]), int(people[k])]
-    return places
+def places(flows: Flows, one: Ints, other: Ints) -> list[list[int]]:
+    """For each town in `one`, the five other towns in `other` it shares most commuters with:
+    town, people, town, people..."""
+    away = one != other
+    here, there, people = one[away], other[away], flows.people[away]
+    found: list[list[int]] = [[] for _ in range(flows.towns)]
+    for k in np.lexsort((there, -people, here)):
+        if len(found[here[k]]) < 2 * PLACES:
+            found[here[k]] += [int(there[k]), int(people[k])]
+    return found
 
 
 def build(
-    towns: Towns, flows: Flows, borders: list[tuple[int, int]], fitted: dict[int, tuple[Ints, Ints]]
+    towns: Towns, flows: Flows, borders: list[tuple[int, int]], fitted: dict[float, tuple[Ints, float]]
 ) -> dict[str, object]:
+    """`fitted`: for each threshold, the areas and the share of towns that are not steady."""
     codes = sorted(towns.provinces)
     province = np.array([codes.index(code[:3]) for code in towns.codes])
     same = flows.home == flows.work
     steps = []
     hue_of_town: dict[int, int] = {}  # so an area keeps its colour from step to step
-    for step, (found, uncertain) in sorted(fitted.items(), key=lambda item: abs(item[0] - 107)):
+    for threshold, (found, unsteady) in sorted(fitted.items(), key=lambda item: abs(item[0] - START)):
         area = by_size(flows, found)
         main = main_towns(flows, area)
         hues = colours(
@@ -71,19 +93,23 @@ def build(
         moved = home_province[area] != province
         steps.append(
             {
-                "count": step,
+                "threshold": threshold,
                 "inside": round(stay_inside(flows, area), 4),
                 "moved": [
                     round(float(moved.mean()), 4),
                     round(float(flows.residents[moved].sum() / flows.total), 4),
                 ],
                 "likeIstat": round(overlap(flows.residents, area, towns.istat_area), 4),
+                "unsteady": round(unsteady, 4),
                 "area": area.tolist(),
                 "main": main.tolist(),
                 "colour": [hues[a] for a in range(len(main))],
                 "province": home_province.tolist(),
                 "areaInside": shares_inside(flows, area),
-                "uncertain": np.flatnonzero(uncertain).tolist(),
+                "ties": [
+                    [town, other, int(own), int(rival)]
+                    for town, other, own, rival in near_ties(flows, area, main)
+                ],
             }
         )
     return {
@@ -96,20 +122,30 @@ def build(
         "commuters": flows.residents.astype(int).tolist(),
         "jobs": np.bincount(flows.work, flows.people, flows.towns).astype(int).tolist(),
         "stay": np.bincount(flows.home[same], flows.people[same], flows.towns).astype(int).tolist(),
-        "to": places_of_work(flows),
-        "steps": sorted(steps, key=lambda s: int(str(s["count"]))),
+        "to": places(flows, flows.home, flows.work),
+        "from": places(flows, flows.work, flows.home),
+        "steps": sorted(steps, key=lambda s: -float(str(s["threshold"]))),
     }
+
+
+def altered(job: tuple[Flows, set[int], int]) -> list[Ints]:
+    flows, alone, seed = job
+    return join(flows.altered(seed), STEPS, SMALLEST, alone)
 
 
 def main() -> None:
     towns = read_towns()
-    kept = np.load(RAW / "fit.npz")
-    steps = [step for step in STEPS if f"area{step}" in kept]
-    fitted = {
-        step: (kept[f"area{step}"], (kept[f"steady{step}"] < STEADY).astype(np.int64)) for step in steps
-    }
+    flows = read_flows(towns.codes)
     borders = shared_borders(json.loads((DATA / "towns.topo.json").read_text()))
-    page = build(towns, read_flows(towns.codes), borders, fitted)
+    alone = small_islands(flows, borders, SMALLEST)
+    areas = join(flows, STEPS, SMALLEST, alone)
+    with ProcessPoolExecutor(os.cpu_count()) as pool:
+        runs = list(pool.map(altered, [(flows, alone, 1000 + seed) for seed in range(ALTERED_RUNS)]))
+    fitted = {}
+    for k, threshold in enumerate(STEPS):
+        steady = with_main_town(areas[k], main_towns(flows, areas[k]), [run[k] for run in runs])
+        fitted[threshold] = (areas[k], float((steady < STEADY).mean()))
+    page = build(towns, flows, borders, fitted)
     (DATA / "towns.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 

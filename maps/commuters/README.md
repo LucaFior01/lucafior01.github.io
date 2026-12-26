@@ -1,6 +1,6 @@
 # Italy redrawn by commuters
 
-If commuters drew the map of Italy, where would it differ from the provinces? An algorithm groups the 7,904 towns only by where people travel to work. The page sets its areas beside the 107 provinces: https://lucafior01.github.io/commuters/
+If commuters drew the map of Italy, where would it differ from the provinces? Each of the 7,904 towns joins the centre that draws its commuters. The page sets the resulting areas beside the 107 provinces: https://lucafior01.github.io/commuters/
 
 ## Sources
 
@@ -21,44 +21,46 @@ You need [uv](https://docs.astral.sh/uv/) and Node.
 ```
 cd maps/commuters/pipeline
 uv sync
-uv run python -m commuters.fit      # the areas, about 45 minutes on four cores
-uv run python -m commuters.export   # data/towns.json, a few seconds
+uv run python -m commuters.outlines   # data/towns.topo.json, also read by Italy by train time
+uv run python -m commuters.export     # data/towns.json, about four minutes on four cores
 uv run pytest
 ```
 
 ## Method
 
-- **Grouping.** The Leiden algorithm raises modularity: trips inside the areas, less those expected from the towns' sizes alone. It is never told about provinces, regions or distance.
-- **Number of areas.** One setting makes the areas finer or coarser. For each step of the slider the script finds the setting that gives that number, runs it from at least 24 random starts, and keeps the best-scoring result among those with exactly that number.
-- **Small islands.** Areas with the sea all round and under 5,000 commuters stay alone and are not counted. At 107 there are eight.
-- **Uncertain towns.** Each step is run 100 more times with every flow redrawn at random around its size. A town is hatched when it leaves its area's main town, the one with most jobs, in more than 20 runs.
+- **Joining.** Every town starts as its own area. The area sending the largest share of its commuters to one other area joins it. Shares are worked out again, and so on, until no area sends more than the chosen share to any other. The slider sets that share, from 35% to 15%.
+- **Whole areas, direct trips.** If A sends people to B and B to C, A is with B. It goes with C only when enough commuters from all of B's area work there.
+- **Nested.** Each step continues from the one before, so moving the slider joins or splits areas. No town jumps from one centre to another.
+- **Smallest centre.** An area with fewer than 5,000 commuters joins the one that draws most of them, whatever the share. Towns on small islands are exempt.
+- **Near-ties.** A town is fainter when another area draws at least 80% as many of the people leaving it as its own area does.
 - **What changes.** An area belongs to the province where most of its commuters live. A town counts as changed when that isn't its own.
+- **Steadiness.** Everything is run 100 more times with each flow redrawn at random around its size. A town is unsteady when it leaves its area's main town in more than 20 runs.
 
 ## What came out
 
-| Areas | Commuters working inside | Towns with another province | Uncertain towns |
-| ---: | ---: | ---: | ---: |
-| 40 | 97% | 53% | 20% |
-| 60 | 94% | 36% | 12% |
-| 80 | 92% | 25% | 11% |
-| 107 | 89% | 19% | 12% |
-| 150 | 85% | 17% | 14% |
-| 200 | 82% | 13% | 13% |
-| 300 | 78% | 10% | 14% |
-| 515 | 72% | 8% | 12% |
-| *107 provinces* | 90% | | |
-| *ISTAT's 515 areas* | 82% | | |
+| Share | Areas | Commuters working inside | Towns with another province | Near-ties | Match with ISTAT | Unsteady towns |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 35% | 533 | 82% | 10% | 7% | 78% | 8% |
+| 30% | 461 | 84% | 10% | 7% | 79% | 7% |
+| 25% | 409 | 86% | 12% | 7% | 79% | 7% |
+| 20% | 331 | 88% | 13% | 6% | 76% | 6% |
+| 15% | 243 | 91% | 20% | 5% | 68% | 5% |
+| *Provinces* | 107 | 90% | | | | |
+| *ISTAT's areas* | 515 | 82% | | | | |
 
-Larger areas always keep more commuters inside, so compare with the provinces only at 107. At 515 areas, 68% of commuters live where this map and ISTAT's match: in the common part of two areas that are each other's best match. ISTAT's keep more commuters inside at that number because theirs differ more in size, with large cities and their surroundings in one area.
+At 15% there are more than twice as many areas as provinces, and they still hold slightly more commuters. Pushed down to 107 areas, at a share of about 7.5%, the method holds 95%. That step isn't on the slider because Milan then takes in Bergamo and Vercelli.
+
+The match with ISTAT is the share of commuters living in the common part of two areas that are each other's best match.
 
 ## What failed, and what the map cannot say
 
-- **The algorithm does not beat the provinces at keeping commuters inside.** That is the obvious test, and at 107 areas the provinces hold slightly more. They are less equal in size, which helps: the five largest provinces hold 23% of commuters, the five largest areas 18%.
-- **Weak ties can join small neighbours.** Aosta goes with Ivrea although 2% of the valley's commuters work in the province of Turin. Modularity prefers areas of similar weight.
-- **With few areas the result is less steady.** See the table.
-- **A few areas are not in one piece.** Nothing in the method asks for it.
+- **The first version used the wrong method.** It grouped towns with the Leiden algorithm on modularity, which rewards trips above what the areas' sizes predict. Milan is so large that it "should" draw even more people from Pavia than it does, so at 60 areas Pavia went with Alessandria, where 32 of its 25,840 commuters work, and not with Milan, where 3,422 do. At 40 areas Vercelli disappeared into Novara's area. From 150 areas up, Milan and Rome were areas of one town. No setting avoided all three.
+- **The share is a choice.** So is the smallest centre: 2,000 or 10,000 commuters instead of 5,000 gives 742 or 275 areas at 25%, though about 90% of commuters still live where the maps match.
+- **Large centres grow.** Every town that joins adds to their pull, which is why the slider stops at 15%.
+- **Some large towns stand alone.** Altamura and Cerignola keep most of their commuters at home and send few to any one place.
+- **A few towns are cut off from their area:** 45 at 25%. Nothing in the method asks for one piece.
 - **The flows are estimates.** ISTAT models flows between provinces first and then splits them among towns, so the provinces may have left a mark on the data. The altered runs measure chance, not this.
 - **One year only.** The 2011 matrix was a full count, so a change since then could be the change of method.
 - Work abroad and students are missing.
 
-ISTAT's areas cover the same ground with set rules on size and self-containment. This map adds the slider and the comparison with provinces.
+ISTAT's areas cover the same ground with set rules on size and self-containment. This map adds the slider, the near-ties and the comparison with provinces.

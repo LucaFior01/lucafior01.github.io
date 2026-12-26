@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from commuters.areas import Flows
-from commuters.export import build, by_size, places_of_work
+from commuters.export import build, by_size, places
 from commuters.sources import Towns
 
 # Six towns in two provinces. Town 2 works with the other province's towns.
@@ -33,35 +33,37 @@ def page() -> dict[str, Any]:
         TOWNS,
         FLOWS,
         BORDERS,
-        {107: (area, np.array([0, 0, 1, 0, 0, 0])), 200: (np.arange(6), np.zeros(6, int))},
+        {0.25: (area, 0.5), 0.35: (np.arange(6), 0.0)},
     )
 
 
 def test_commuters_add_up(page: dict[str, Any]) -> None:
     assert sum(page["commuters"]) == sum(page["jobs"]) == FLOWS.total
-    for town, places in enumerate(page["to"]):
-        assert page["stay"][town] + sum(places[1::2]) == page["commuters"][town]
+    for town, found in enumerate(page["to"]):
+        assert page["stay"][town] + sum(found[1::2]) == page["commuters"][town]
+    for town, found in enumerate(page["from"]):
+        assert page["stay"][town] + sum(found[1::2]) == page["jobs"][town]
 
 
 def test_areas_are_numbered_from_the_largest(page: dict[str, Any]) -> None:
-    assert page["steps"][0]["area"] == [1, 1, 0, 0, 0, 0]
+    assert page["steps"][1]["area"] == [1, 1, 0, 0, 0, 0]
     assert by_size(FLOWS, np.array([1, 1, 0, 0, 0, 0])).tolist() == [1, 1, 0, 0, 0, 0]
 
 
 def test_a_town_grouped_with_another_province_counts_as_moved(page: dict[str, Any]) -> None:
-    step = page["steps"][0]
+    step = page["steps"][1]
     assert step["province"] == [1, 0]
     assert step["moved"] == [pytest.approx(1 / 6, abs=1e-4), pytest.approx(40 / FLOWS.total, abs=1e-4)]
-    assert step["uncertain"] == [2]
+    assert step["unsteady"] == 0.5
     assert step["likeIstat"] == 1
 
 
 def test_shares_inside(page: dict[str, Any]) -> None:
-    assert page["steps"][0]["inside"] == 1
+    assert page["steps"][1]["inside"] == 1
     assert page["allProvincesInside"] == pytest.approx(220 / 250)
 
 
 def test_places_of_work_run_from_the_most_common() -> None:
     home, work = np.zeros(7, int), np.arange(7)
     people = np.array([99.0, 1, 6, 3, 9, 2, 7])
-    assert places_of_work(Flows(7, home, work, people))[0] == [4, 9, 6, 7, 2, 6, 3, 3, 5, 2]
+    assert places(Flows(7, home, work, people), home, work)[0] == [4, 9, 6, 7, 2, 6, 3, 3, 5, 2]

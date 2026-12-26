@@ -4,7 +4,7 @@ import type { Topology } from "topojson-specification";
 import { describe, expect, it } from "vitest";
 import { shapesOf } from "../../shared/shapes";
 import { about } from "./about";
-import { areaOf, at, destinations, hasMoved, type Data } from "./data";
+import { areaOf, arrivals, at, centresIn, destinations, hasMoved, type Data } from "./data";
 import { STORIES } from "./stories";
 
 const file = <T>(name: string): T => JSON.parse(readFileSync(join(import.meta.dirname, "data", name), "utf8")) as T;
@@ -38,9 +38,56 @@ describe("the published data", () => {
     }
   });
 
-  it("keeps fewer people inside as the areas get smaller", () => {
-    const inside = data.steps.map((step) => step.inside);
-    expect(inside).toEqual([...inside].sort((a, b) => b - a));
+  it("only joins areas as the threshold falls", () => {
+    data.steps.slice(1).forEach((step, k) => {
+      const before = at(data.steps, k);
+      expect(step.threshold).toBeLessThan(before.threshold);
+      expect(step.inside).toBeGreaterThan(before.inside);
+      const into = new Map<number, number>();
+      before.area.forEach((area, town) => {
+        const now = at(step.area, town);
+        expect(into.get(area) ?? now).toBe(now);
+        into.set(area, now);
+      });
+    });
+  });
+
+  it("puts towns with the centre that draws them", () => {
+    const town = (code: string): number => position.get(code) ?? -1;
+    const [milan, pavia, vercelli, alessandria] = ["015146", "018110", "002158", "006003"].map(town) as [number, number, number, number];
+    for (const step of data.steps) {
+      const main = (place: number): number => at(step.main, at(step.area, place));
+      expect(main(pavia)).toBe(step.threshold <= 0.25 ? milan : pavia);
+      expect([main(vercelli), main(alessandria)]).toEqual([vercelli, alessandria]);
+    }
+  });
+
+  it("leaves most of a large city's commuters in its area", () => {
+    for (const code of ["015146", "058091", "001272", "063049", "037006", "048017", "082053", "072006"]) {
+      const city = position.get(code) ?? -1;
+      for (const { area } of data.steps) {
+        let [near, all] = [0, 0];
+        data.to.forEach((to, town) => {
+          for (let k = 0; k < to.length; k += 2) {
+            if (to[k] !== city) continue;
+            all += at(to, k + 1);
+            if (at(area, town) === at(area, city)) near += at(to, k + 1);
+          }
+        });
+        expect(near / all).toBeGreaterThan(0.5);
+      }
+    }
+  });
+
+  it("calls a town a near-tie only when it is one", () => {
+    for (const step of data.steps) {
+      for (const [town, other, own, rival] of step.ties) {
+        expect(at(step.area, town)).not.toBe(other);
+        expect(at(step.main, at(step.area, town))).not.toBe(town);
+        expect(rival).toBeGreaterThanOrEqual(0.8 * own);
+        expect(own + rival).toBeLessThanOrEqual(at(data.commuters, town) - at(data.stay, town));
+      }
+    }
   });
 
   it("counts the towns that moved as the page does", () => {
@@ -68,9 +115,28 @@ describe("a town's card", () => {
   });
 });
 
+describe("a smaller centre", () => {
+  const pavia = position.get("018110") ?? -1;
+
+  it("is named inside the larger area", () => {
+    const step = at(data.steps.filter(({ threshold }) => threshold === 0.25), 0);
+    expect(centresIn(data, step, at(step.area, pavia))).toContain(pavia);
+  });
+
+  it("shows who comes to work in it", () => {
+    const { people, from } = arrivals(data, pavia);
+    expect(people).toBe(at(data.jobs, pavia) - at(data.stay, pavia));
+    expect(from).toHaveLength(5);
+    expect(sum(from.map(({ share }) => share))).toBeLessThan(1);
+  });
+});
+
 describe("words", () => {
   it("has a town that exists behind every story", () => {
-    for (const { town } of STORIES) expect(position.has(town)).toBe(true);
+    for (const { town, threshold } of STORIES) {
+      expect(position.has(town)).toBe(true);
+      if (threshold !== undefined) expect(data.steps.map((step) => step.threshold)).toContain(threshold);
+    }
   });
 
   it("fills in every figure of the About text", () => {
